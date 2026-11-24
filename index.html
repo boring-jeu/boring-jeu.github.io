@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0C0E">
+<title>Boring — les règles des 8 jeux</title>
+<meta name="description" content="Boring : 1 deck pour 8 jeux. Les règles de Golf, Last, Classique, Plein Gaz, Odds, Tarot, Déminage et Tueur en série.">
+<style>
+:root {
+  --bg: #0C0C0E; --panel: #141417; --line: rgba(201,168,106,0.28); --gold: #C9A86A; --gold-soft: #E3CFA4;
+  --text: #ECE7DE; --muted: #A9A39A;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { interpolate-size: allow-keywords; }
+body { margin: 0; background: var(--bg); background-image: radial-gradient(ellipse 120% 60% at 50% -10%, #23201A 0%, var(--bg) 60%); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
+.hero { text-align: center; padding: 64px 20px 40px; }
+.kicker { font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); }
+.hero h1 { margin: 14px 0 0; font-family: var(--sans); font-weight: 900; font-size: clamp(48px, 13vw, 84px); letter-spacing: 0.18em; line-height: 1; padding-left: 0.18em; color: #F5F1EA; }
+.rule { width: 64px; height: 1px; background: var(--gold); margin: 26px auto; }
+.hero p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--gold-soft); }
+.intro { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 30px; }
+.intro summary { padding: 14px 4px; justify-content: space-between; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+.intro summary::before { display: none; }
+.intro .chev { width: 28px; height: 28px; }
+.intro[open] .chev::after { transform: translate(-50%, -50%) rotate(0deg); }
+.intro::details-content { height: 0; overflow: hidden; transition: height .45s ease, content-visibility .45s allow-discrete; }
+.intro[open]::details-content { height: auto; }
+.intro-body { padding: 0 4px 10px; }
+.intro p, .intro li { color: #D8D2C8; }
+.intro ul { padding-left: 20px; }
+.label { font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px 4px; }
+.drawer { border: 1px solid var(--line); border-radius: 20px; background: var(--panel); margin-bottom: 12px; overflow: hidden; transition: border-color .3s, box-shadow .3s; }
+.drawer[open] { border-color: rgba(201,168,106,0.6); box-shadow: 0 18px 50px rgba(0,0,0,0.45); }
+summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 16px 20px; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: var(--game); box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
+summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; border-radius: 20px; }
+.num { font-family: var(--serif); font-size: 15px; color: var(--gold); width: 22px; flex: none; }
+.medal { width: 60px; height: 60px; flex: none; border-radius: 50%; background: var(--game); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1px var(--gold), 0 0 0 5px var(--panel), 0 0 0 6px var(--line); }
+.head { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.gname { font-family: var(--serif); font-size: 26px; line-height: 1.1; color: #F5F1EA; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { white-space: nowrap; }
+.chip { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; line-height: 1.6; }
+.chev { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid var(--line); position: relative; transition: transform .35s ease, background .3s; }
+.chev::before, .chev::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: var(--gold); transform: translate(-50%, -50%); }
+.chev::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .35s ease; }
+.drawer[open] .chev { background: rgba(201,168,106,0.12); }
+.drawer[open] .chev::after { transform: translate(-50%, -50%) rotate(0deg); }
+.drawer::details-content { height: 0; overflow: hidden; transition: height .45s ease, content-visibility .45s allow-discrete; }
+.drawer[open]::details-content { height: auto; }
+.content { padding: 4px 24px 22px; border-top: 1px solid var(--line); margin: 0 20px; padding-left: 4px; padding-right: 4px; }
+.lead { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--gold-soft); margin: 18px 0 10px; }
+.content h3 { font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin: 26px 0 6px; font-weight: 600; }
+.content p, .content li { color: #D8D2C8; }
+.content strong { color: #F5F1EA; }
+.content ul, .content ol { padding-left: 22px; }
+.content li { margin: 5px 0; }
+.content li::marker { color: var(--gold); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0; display: block; overflow-x: auto; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; color: #D8D2C8; }
+th { color: var(--gold); font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+footer { text-align: center; margin-top: 44px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+footer .rule { margin: 0 auto 18px; }
+@media (max-width: 460px) { .num { display: none; } .gname { font-size: 23px; } summary { gap: 13px; padding: 14px 16px; } .medal { width: 54px; height: 54px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">1 deck · 8 jeux</div>
+  <h1>BORING</h1>
+  <div class="rule"></div>
+  <p>Les règles du jeu</p>
+</header>
+<main class="wrap">
+  <details class="intro"><summary><span>Avant de jouer : trier et lire les cartes</span><span class="chev" aria-hidden="true"></span></summary><div class="intro-body"><p>Un seul paquet de 150 cartes, huit jeux : on garde seulement les cartes du jeu choisi, et on range le reste.</p>
+<ul>
+<li><strong>Trier</strong> : chaque carte est coupée en 8 parts, une par jeu. Une part grise veut dire que la carte ne sert pas à ce jeu. Pour jouer, on garde toutes les cartes dont la part du jeu est en couleur.</li>
+<li><strong>Lire une carte</strong> : on ne regarde que la part du jeu en cours. Classique, Tarot, Last et Plein Gaz se lisent dans l'angle, comme un jeu de cartes normal ; pour Last et Plein Gaz, on retourne simplement le paquet avant de jouer.</li>
+<li><strong>Le dos</strong> : tous les dos sont identiques, donc personne ne peut deviner une carte cachée.</li>
+<li><strong>Mélanger</strong> : toujours bien mélanger après le tri, puis désigner le donneur au hasard. Le tour de jeu va vers la gauche, sauf indication contraire.</li>
+</ul></div></details>
+  <p class="label">Choisissez votre jeu</p>
+  
+<details class="drawer" id="golf" name="jeux" style="--game:#0A0F0A">
+  <summary>
+    <span class="num">01</span>
+    <span class="medal"><svg width="40" height="40" viewBox="0 0 56 56" shape-rendering="crispEdges" aria-hidden="true" style="display:block; filter: drop-shadow(1px 1px 0 #0E5E25)"><g fill="#3CFF6B"><rect x="30" y="13" width="1" height="1"/><rect x="32" y="13" width="1" height="1"/><rect x="34" y="13" width="1" height="1"/><rect x="36" y="13" width="1" height="1"/><rect x="38" y="13" width="1" height="1"/><rect x="30" y="15" width="1" height="1"/><rect x="38" y="15" width="1" height="1"/><rect x="30" y="17" width="1" height="1"/><rect x="38" y="17" width="1" height="1"/><rect x="30" y="19" width="1" height="1"/><rect x="38" y="19" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="16" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="26" y="21" width="1" height="1"/><rect x="27" y="21" width="1" height="1"/><rect x="28" y="21" width="1" height="1"/><rect x="30" y="21" width="1" height="1"/><rect x="38" y="21" width="1" height="1"/><rect x="39" y="21" width="1" height="1"/><rect x="40" y="21" width="1" height="1"/><rect x="41" y="21" width="1" height="1"/><rect x="42" y="21" width="1" height="1"/><rect x="43" y="21" width="1" height="1"/><rect x="44" y="21" width="1" height="1"/><rect x="45" y="21" width="1" height="1"/><rect x="46" y="21" width="1" height="1"/><rect x="47" y="21" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="28" y="22" width="1" height="1"/><rect x="30" y="22" width="1" height="1"/><rect x="32" y="22" width="1" height="1"/><rect x="34" y="22" width="1" height="1"/><rect x="36" y="22" width="1" height="1"/><rect x="38" y="22" width="1" height="1"/><rect x="39" y="22" width="1" height="1"/><rect x="47" y="22" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="28" y="23" width="1" height="1"/><rect x="39" y="23" width="1" height="1"/><rect x="41" y="23" width="1" height="1"/><rect x="47" y="23" width="1" height="1"/><rect x="11" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="20" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="28" y="24" width="1" height="1"/><rect x="30" y="24" width="1" height="1"/><rect x="32" y="24" width="1" height="1"/><rect x="34" y="24" width="1" height="1"/><rect x="36" y="24" width="1" height="1"/><rect x="38" y="24" width="1" height="1"/><rect x="39" y="24" width="1" height="1"/><rect x="42" y="24" width="1" height="1"/><rect x="47" y="24" width="1" height="1"/><rect x="11" y="25" width="1" height="1"/><rect x="14" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="20" y="25" width="1" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="28" y="25" width="1" height="1"/><rect x="39" y="25" width="1" height="1"/><rect x="43" y="25" width="1" height="1"/><rect x="47" y="25" width="1" height="1"/><rect x="11" y="26" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/><rect x="20" y="26" width="1" height="1"/><rect x="24" y="26" width="1" height="1"/><rect x="28" y="26" width="1" height="1"/><rect x="30" y="26" width="1" height="1"/><rect x="38" y="26" width="1" height="1"/><rect x="39" y="26" width="1" height="1"/><rect x="43" y="26" width="1" height="1"/><rect x="47" y="26" width="1" height="1"/><rect x="11" y="27" width="1" height="1"/><rect x="15" y="27" width="1" height="1"/><rect x="18" y="27" width="1" height="1"/><rect x="20" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="28" y="27" width="1" height="1"/><rect x="39" y="27" width="1" height="1"/><rect x="44" y="27" width="1" height="1"/><rect x="47" y="27" width="1" height="1"/><rect x="11" y="28" width="1" height="1"/><rect x="16" y="28" width="1" height="1"/><rect x="18" y="28" width="1" height="1"/><rect x="20" y="28" width="1" height="1"/><rect x="26" y="28" width="1" height="1"/><rect x="28" y="28" width="1" height="1"/><rect x="30" y="28" width="1" height="1"/><rect x="38" y="28" width="1" height="1"/><rect x="39" y="28" width="1" height="1"/><rect x="45" y="28" width="1" height="1"/><rect x="47" y="28" width="1" height="1"/><rect x="11" y="29" width="1" height="1"/><rect x="18" y="29" width="1" height="1"/><rect x="20" y="29" width="1" height="1"/><rect x="28" y="29" width="1" height="1"/><rect x="39" y="29" width="1" height="1"/><rect x="47" y="29" width="1" height="1"/><rect x="11" y="30" width="1" height="1"/><rect x="12" y="30" width="1" height="1"/><rect x="13" y="30" width="1" height="1"/><rect x="14" y="30" width="1" height="1"/><rect x="15" y="30" width="1" height="1"/><rect x="16" y="30" width="1" height="1"/><rect x="17" y="30" width="1" height="1"/><rect x="18" y="30" width="1" height="1"/><rect x="20" y="30" width="1" height="1"/><rect x="21" y="30" width="1" height="1"/><rect x="22" y="30" width="1" height="1"/><rect x="23" y="30" width="1" height="1"/><rect x="24" y="30" width="1" height="1"/><rect x="25" y="30" width="1" height="1"/><rect x="26" y="30" width="1" height="1"/><rect x="27" y="30" width="1" height="1"/><rect x="28" y="30" width="1" height="1"/><rect x="30" y="30" width="1" height="1"/><rect x="38" y="30" width="1" height="1"/><rect x="39" y="30" width="1" height="1"/><rect x="40" y="30" width="1" height="1"/><rect x="41" y="30" width="1" height="1"/><rect x="42" y="30" width="1" height="1"/><rect x="43" y="30" width="1" height="1"/><rect x="44" y="30" width="1" height="1"/><rect x="45" y="30" width="1" height="1"/><rect x="46" y="30" width="1" height="1"/><rect x="47" y="30" width="1" height="1"/><rect x="11" y="31" width="1" height="1"/><rect x="12" y="31" width="1" height="1"/><rect x="13" y="31" width="1" height="1"/><rect x="14" y="31" width="1" height="1"/><rect x="15" y="31" width="1" height="1"/><rect x="16" y="31" width="1" height="1"/><rect x="17" y="31" width="1" height="1"/><rect x="18" y="31" width="1" height="1"/><rect x="20" y="31" width="1" height="1"/><rect x="21" y="31" width="1" height="1"/><rect x="22" y="31" width="1" height="1"/><rect x="23" y="31" width="1" height="1"/><rect x="24" y="31" width="1" height="1"/><rect x="25" y="31" width="1" height="1"/><rect x="26" y="31" width="1" height="1"/><rect x="27" y="31" width="1" height="1"/><rect x="28" y="31" width="1" height="1"/><rect x="39" y="31" width="1" height="1"/><rect x="40" y="31" width="1" height="1"/><rect x="41" y="31" width="1" height="1"/><rect x="42" y="31" width="1" height="1"/><rect x="43" y="31" width="1" height="1"/><rect x="44" y="31" width="1" height="1"/><rect x="45" y="31" width="1" height="1"/><rect x="46" y="31" width="1" height="1"/><rect x="47" y="31" width="1" height="1"/><rect x="11" y="32" width="1" height="1"/><rect x="18" y="32" width="1" height="1"/><rect x="20" y="32" width="1" height="1"/><rect x="28" y="32" width="1" height="1"/><rect x="30" y="32" width="1" height="1"/><rect x="38" y="32" width="1" height="1"/><rect x="39" y="32" width="1" height="1"/><rect x="47" y="32" width="1" height="1"/><rect x="11" y="33" width="1" height="1"/><rect x="18" y="33" width="1" height="1"/><rect x="20" y="33" width="1" height="1"/><rect x="28" y="33" width="1" height="1"/><rect x="30" y="33" width="1" height="1"/><rect x="32" y="33" width="1" height="1"/><rect x="34" y="33" width="1" height="1"/><rect x="36" y="33" width="1" height="1"/><rect x="38" y="33" width="1" height="1"/><rect x="39" y="33" width="1" height="1"/><rect x="47" y="33" width="1" height="1"/><rect x="11" y="34" width="1" height="1"/><rect x="12" y="34" width="1" height="1"/><rect x="18" y="34" width="1" height="1"/><rect x="20" y="34" width="1" height="1"/><rect x="22" y="34" width="1" height="1"/><rect x="28" y="34" width="1" height="1"/><rect x="30" y="34" width="1" height="1"/><rect x="32" y="34" width="1" height="1"/><rect x="34" y="34" width="1" height="1"/><rect x="36" y="34" width="1" height="1"/><rect x="38" y="34" width="1" height="1"/><rect x="39" y="34" width="1" height="1"/><rect x="41" y="34" width="1" height="1"/><rect x="47" y="34" width="1" height="1"/><rect x="11" y="35" width="1" height="1"/><rect x="13" y="35" width="1" height="1"/><rect x="18" y="35" width="1" height="1"/><rect x="20" y="35" width="1" height="1"/><rect x="23" y="35" width="1" height="1"/><rect x="28" y="35" width="1" height="1"/><rect x="39" y="35" width="1" height="1"/><rect x="42" y="35" width="1" height="1"/><rect x="47" y="35" width="1" height="1"/><rect x="11" y="36" width="1" height="1"/><rect x="14" y="36" width="1" height="1"/><rect x="18" y="36" width="1" height="1"/><rect x="20" y="36" width="1" height="1"/><rect x="24" y="36" width="1" height="1"/><rect x="28" y="36" width="1" height="1"/><rect x="30" y="36" width="1" height="1"/><rect x="38" y="36" width="1" height="1"/><rect x="39" y="36" width="1" height="1"/><rect x="43" y="36" width="1" height="1"/><rect x="47" y="36" width="1" height="1"/><rect x="11" y="37" width="1" height="1"/><rect x="14" y="37" width="1" height="1"/><rect x="18" y="37" width="1" height="1"/><rect x="20" y="37" width="1" height="1"/><rect x="24" y="37" width="1" height="1"/><rect x="28" y="37" width="1" height="1"/><rect x="39" y="37" width="1" height="1"/><rect x="43" y="37" width="1" height="1"/><rect x="47" y="37" width="1" height="1"/><rect x="11" y="38" width="1" height="1"/><rect x="15" y="38" width="1" height="1"/><rect x="18" y="38" width="1" height="1"/><rect x="20" y="38" width="1" height="1"/><rect x="25" y="38" width="1" height="1"/><rect x="28" y="38" width="1" height="1"/><rect x="30" y="38" width="1" height="1"/><rect x="38" y="38" width="1" height="1"/><rect x="39" y="38" width="1" height="1"/><rect x="44" y="38" width="1" height="1"/><rect x="47" y="38" width="1" height="1"/><rect x="11" y="39" width="1" height="1"/><rect x="16" y="39" width="1" height="1"/><rect x="18" y="39" width="1" height="1"/><rect x="20" y="39" width="1" height="1"/><rect x="26" y="39" width="1" height="1"/><rect x="28" y="39" width="1" height="1"/><rect x="39" y="39" width="1" height="1"/><rect x="45" y="39" width="1" height="1"/><rect x="47" y="39" width="1" height="1"/><rect x="11" y="40" width="1" height="1"/><rect x="18" y="40" width="1" height="1"/><rect x="20" y="40" width="1" height="1"/><rect x="28" y="40" width="1" height="1"/><rect x="30" y="40" width="1" height="1"/><rect x="38" y="40" width="1" height="1"/><rect x="39" y="40" width="1" height="1"/><rect x="47" y="40" width="1" height="1"/><rect x="11" y="41" width="1" height="1"/><rect x="12" y="41" width="1" height="1"/><rect x="13" y="41" width="1" height="1"/><rect x="14" y="41" width="1" height="1"/><rect x="15" y="41" width="1" height="1"/><rect x="16" y="41" width="1" height="1"/><rect x="17" y="41" width="1" height="1"/><rect x="18" y="41" width="1" height="1"/><rect x="20" y="41" width="1" height="1"/><rect x="21" y="41" width="1" height="1"/><rect x="22" y="41" width="1" height="1"/><rect x="23" y="41" width="1" height="1"/><rect x="24" y="41" width="1" height="1"/><rect x="25" y="41" width="1" height="1"/><rect x="26" y="41" width="1" height="1"/><rect x="27" y="41" width="1" height="1"/><rect x="28" y="41" width="1" height="1"/><rect x="39" y="41" width="1" height="1"/><rect x="40" y="41" width="1" height="1"/><rect x="41" y="41" width="1" height="1"/><rect x="42" y="41" width="1" height="1"/><rect x="43" y="41" width="1" height="1"/><rect x="44" y="41" width="1" height="1"/><rect x="45" y="41" width="1" height="1"/><rect x="46" y="41" width="1" height="1"/><rect x="47" y="41" width="1" height="1"/><rect x="11" y="42" width="1" height="1"/><rect x="12" y="42" width="1" height="1"/><rect x="13" y="42" width="1" height="1"/><rect x="14" y="42" width="1" height="1"/><rect x="15" y="42" width="1" height="1"/><rect x="16" y="42" width="1" height="1"/><rect x="17" y="42" width="1" height="1"/><rect x="18" y="42" width="1" height="1"/><rect x="20" y="42" width="1" height="1"/><rect x="21" y="42" width="1" height="1"/><rect x="22" y="42" width="1" height="1"/><rect x="23" y="42" width="1" height="1"/><rect x="24" y="42" width="1" height="1"/><rect x="25" y="42" width="1" height="1"/><rect x="26" y="42" width="1" height="1"/><rect x="27" y="42" width="1" height="1"/><rect x="28" y="42" width="1" height="1"/><rect x="30" y="42" width="1" height="1"/><rect x="38" y="42" width="1" height="1"/><rect x="39" y="42" width="1" height="1"/><rect x="40" y="42" width="1" height="1"/><rect x="41" y="42" width="1" height="1"/><rect x="42" y="42" width="1" height="1"/><rect x="43" y="42" width="1" height="1"/><rect x="44" y="42" width="1" height="1"/><rect x="45" y="42" width="1" height="1"/><rect x="46" y="42" width="1" height="1"/><rect x="47" y="42" width="1" height="1"/><rect x="11" y="43" width="1" height="1"/><rect x="18" y="43" width="1" height="1"/><rect x="20" y="43" width="1" height="1"/><rect x="28" y="43" width="1" height="1"/><rect x="39" y="43" width="1" height="1"/><rect x="47" y="43" width="1" height="1"/><rect x="11" y="44" width="1" height="1"/><rect x="12" y="44" width="1" height="1"/><rect x="18" y="44" width="1" height="1"/><rect x="20" y="44" width="1" height="1"/><rect x="22" y="44" width="1" height="1"/><rect x="28" y="44" width="1" height="1"/><rect x="30" y="44" width="1" height="1"/><rect x="32" y="44" width="1" height="1"/><rect x="34" y="44" width="1" height="1"/><rect x="36" y="44" width="1" height="1"/><rect x="38" y="44" width="1" height="1"/><rect x="39" y="44" width="1" height="1"/><rect x="41" y="44" width="1" height="1"/><rect x="47" y="44" width="1" height="1"/><rect x="11" y="45" width="1" height="1"/><rect x="13" y="45" width="1" height="1"/><rect x="18" y="45" width="1" height="1"/><rect x="20" y="45" width="1" height="1"/><rect x="23" y="45" width="1" height="1"/><rect x="28" y="45" width="1" height="1"/><rect x="39" y="45" width="1" height="1"/><rect x="42" y="45" width="1" height="1"/><rect x="47" y="45" width="1" height="1"/><rect x="11" y="46" width="1" height="1"/><rect x="14" y="46" width="1" height="1"/><rect x="18" y="46" width="1" height="1"/><rect x="20" y="46" width="1" height="1"/><rect x="24" y="46" width="1" height="1"/><rect x="28" y="46" width="1" height="1"/><rect x="39" y="46" width="1" height="1"/><rect x="43" y="46" width="1" height="1"/><rect x="47" y="46" width="1" height="1"/><rect x="11" y="47" width="1" height="1"/><rect x="14" y="47" width="1" height="1"/><rect x="18" y="47" width="1" height="1"/><rect x="20" y="47" width="1" height="1"/><rect x="24" y="47" width="1" height="1"/><rect x="28" y="47" width="1" height="1"/><rect x="39" y="47" width="1" height="1"/><rect x="43" y="47" width="1" height="1"/><rect x="47" y="47" width="1" height="1"/><rect x="11" y="48" width="1" height="1"/><rect x="15" y="48" width="1" height="1"/><rect x="18" y="48" width="1" height="1"/><rect x="20" y="48" width="1" height="1"/><rect x="25" y="48" width="1" height="1"/><rect x="28" y="48" width="1" height="1"/><rect x="39" y="48" width="1" height="1"/><rect x="44" y="48" width="1" height="1"/><rect x="47" y="48" width="1" height="1"/><rect x="11" y="49" width="1" height="1"/><rect x="16" y="49" width="1" height="1"/><rect x="18" y="49" width="1" height="1"/><rect x="20" y="49" width="1" height="1"/><rect x="26" y="49" width="1" height="1"/><rect x="28" y="49" width="1" height="1"/><rect x="39" y="49" width="1" height="1"/><rect x="45" y="49" width="1" height="1"/><rect x="47" y="49" width="1" height="1"/><rect x="11" y="50" width="1" height="1"/><rect x="18" y="50" width="1" height="1"/><rect x="20" y="50" width="1" height="1"/><rect x="28" y="50" width="1" height="1"/><rect x="39" y="50" width="1" height="1"/><rect x="47" y="50" width="1" height="1"/><rect x="11" y="51" width="1" height="1"/><rect x="18" y="51" width="1" height="1"/><rect x="20" y="51" width="1" height="1"/><rect x="28" y="51" width="1" height="1"/><rect x="39" y="51" width="1" height="1"/><rect x="47" y="51" width="1" height="1"/><rect x="11" y="52" width="1" height="1"/><rect x="12" y="52" width="1" height="1"/><rect x="13" y="52" width="1" height="1"/><rect x="14" y="52" width="1" height="1"/><rect x="15" y="52" width="1" height="1"/><rect x="16" y="52" width="1" height="1"/><rect x="17" y="52" width="1" height="1"/><rect x="18" y="52" width="1" height="1"/><rect x="20" y="52" width="1" height="1"/><rect x="21" y="52" width="1" height="1"/><rect x="22" y="52" width="1" height="1"/><rect x="23" y="52" width="1" height="1"/><rect x="24" y="52" width="1" height="1"/><rect x="25" y="52" width="1" height="1"/><rect x="26" y="52" width="1" height="1"/><rect x="27" y="52" width="1" height="1"/><rect x="28" y="52" width="1" height="1"/><rect x="39" y="52" width="1" height="1"/><rect x="40" y="52" width="1" height="1"/><rect x="41" y="52" width="1" height="1"/><rect x="42" y="52" width="1" height="1"/><rect x="43" y="52" width="1" height="1"/><rect x="44" y="52" width="1" height="1"/><rect x="45" y="52" width="1" height="1"/><rect x="46" y="52" width="1" height="1"/><rect x="47" y="52" width="1" height="1"/></g></svg></span>
+    <span class="head"><span class="gname">Golf</span><span class="chips"><span class="chip">2 à 8 joueurs</span><span class="chip">≈ 30 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">Comme au golf, on gagne avec le plus petit score : chacun améliore son parcours de 12 cartes en échangeant les mauvaises valeurs contre des bonnes.</p>
+    <p><strong>Mise en place</strong></p>
+<ol>
+<li>Chaque joueur reçoit 12 cartes face cachée et les pose devant lui en 3 rangées de 4 : c'est son parcours. Il ne les regarde pas.</li>
+<li>Chacun retourne 2 cartes de son parcours, au choix.</li>
+<li>Le reste forme la pioche. On retourne la première carte à côté : c'est le début de la défausse.</li>
+<li>Celui qui a le plus gros total visible commence.</li>
+</ol>
+<p><strong>À ton tour</strong>, choisis une des deux options :</p>
+<ul>
+<li><strong>Prendre la carte de la défausse</strong> : tu dois la mettre dans ton parcours, à la place d'une carte cachée ou visible. La carte remplacée part sur la défausse, face visible.</li>
+<li><strong>Piocher</strong> : regarde la carte. Soit tu la gardes et tu remplaces une carte de ton parcours (comme au-dessus), soit tu la jettes sur la défausse et tu retournes une de tes cartes cachées.</li>
+</ul>
+<p><strong>Colonne nettoyée</strong> : dès que les 3 cartes visibles d'une même colonne ont la même valeur, tu les jettes sur la défausse. Ta colonne disparaît et ne compte plus.</p>
+<p><strong>Fin de la manche</strong></p>
+<ul>
+<li>Dès qu'un joueur a retourné toutes ses cartes, chaque autre joueur joue encore un dernier tour.</li>
+<li>Tout le monde retourne ses cartes cachées et additionne son parcours.</li>
+<li>Celui qui a terminé en premier doit avoir le plus petit score de la manche. Sinon, il prend <strong>10 points de pénalité</strong>.</li>
+</ul>
+<p><strong>Fin de la partie</strong> : quand un joueur atteint 100 points ou plus, la partie s'arrête. Le plus petit total gagne.</p>
+  </div>
+</details>
+<details class="drawer" id="last" name="jeux" style="--game:#F2D34B">
+  <summary>
+    <span class="num">02</span>
+    <span class="medal"><svg width="40" height="40" viewBox="0 0 200 200" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><defs><mask id="lastm4" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="white"/><rect x="88" y="38" width="86" height="120" rx="14" transform="rotate(10 131 98)" fill="black"/></mask></defs><g mask="url(#lastm4)" stroke-dasharray="10 9"><rect x="28" y="56" width="58" height="84" rx="8" transform="rotate(-24 57 98)"/><rect x="58" y="40" width="58" height="84" rx="8" transform="rotate(-8 87 82)"/></g><rect x="96" y="46" width="70" height="104" rx="8" transform="rotate(10 131 98)"/><g transform="rotate(10 131 98)" stroke-width="9" stroke-linecap="square"><path d="M117 74 L145 74 M131 74 L131 122 M117 122 L145 122"/></g></svg></span>
+    <span class="head"><span class="gname">Last</span><span class="chips"><span class="chip">2 à 10 joueurs</span><span class="chip">≈ 20 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">Le premier qui pose toute sa main gagne la manche, à condition de crier « Last ! » au bon moment.</p>
+    <p>Le paquet compte 4 familles, chacune reconnaissable à sa forme : Rond, Carré, Triangle et Étoile. Chaque famille a deux exemplaires de chaque chiffre de 0 à 9, deux Saute, un Demi-tour et deux Pioche 2. S'y ajoutent les cartes Au choix, Pioche 4 au choix et une unique Nouvelle main.</p>
+<p><strong>Mise en place</strong> : distribue 7 cartes à chacun. Le reste forme la pioche. Retourne la première carte pour lancer la défausse ; si c'est une carte action, remets-la dans la pioche et retourne-en une autre.</p>
+<p><strong>À ton tour</strong></p>
+<ul>
+<li>Pose une carte de <strong>la même famille</strong> ou avec <strong>le même chiffre ou symbole</strong> que la carte du dessus.</li>
+<li>Au choix et Pioche 4 au choix se posent sur n'importe quelle carte.</li>
+<li>Tu ne peux pas ou ne veux pas jouer ? Pioche 1 carte. Si elle convient, tu peux la poser tout de suite ; sinon, c'est au suivant.</li>
+</ul>
+<p><strong>Les cartes action</strong></p>
+<table>
+<thead>
+<tr>
+<th>Carte</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saute</td>
+<td>Le joueur suivant passe son tour.</td>
+</tr>
+<tr>
+<td>Demi-tour</td>
+<td>Le sens du jeu s'inverse. À deux joueurs, tu rejoues.</td>
+</tr>
+<tr>
+<td>Pioche 2</td>
+<td>Le joueur suivant pioche 2 cartes et passe son tour.</td>
+</tr>
+<tr>
+<td>Au choix</td>
+<td>Tu choisis la famille que le suivant doit jouer.</td>
+</tr>
+<tr>
+<td>Pioche 4 au choix</td>
+<td>Tu choisis la famille ; le suivant pioche 4 cartes et passe son tour.</td>
+</tr>
+<tr>
+<td>Nouvelle main</td>
+<td>Se pose à tout moment, même hors de ton tour. Le joueur suivant glisse toute sa main sous la pioche et repioche le même nombre de cartes. Le jeu reprend après toi.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Crier « Last ! »</strong> : quand tu poses ta dernière carte sauf une, annonce « Last ! ». Si un autre joueur remarque l'oubli avant que le suivant ait joué, tu pioches 2 cartes.</p>
+<p><strong>Fin de la manche et score</strong> : le premier qui n'a plus de cartes gagne la manche. Les autres comptent les cartes qui leur restent en pénalité : un chiffre vaut sa valeur, une carte action 10 points, Au choix, Pioche 4 au choix et Nouvelle main 25 points.</p>
+<p><strong>Fin de la partie</strong> : quand un joueur dépasse 200 points de pénalité, la partie s'arrête. Le plus petit total gagne. Pour une partie rapide, une seule manche suffit.</p>
+  </div>
+</details>
+<details class="drawer" id="classique" name="jeux" style="--game:#10362F">
+  <summary>
+    <span class="num">03</span>
+    <span class="medal"><svg width="40" height="40" viewBox="0 0 200 200" fill="none" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><path d="M0 0.95 C-0.35 0.6 -1 0.2 -1 -0.35 C-1 -0.75 -0.7 -0.95 -0.45 -0.95 C-0.2 -0.95 -0.05 -0.8 0 -0.62 C0.05 -0.8 0.2 -0.95 0.45 -0.95 C0.7 -0.95 1 -0.75 1 -0.35 C1 0.2 0.35 0.6 0 0.95 Z" transform="translate(100.0 62.0) rotate(0) scale(22)" fill="#C8574B"/><path d="M0 -1 C-0.3 -0.6 -1 -0.25 -1 0.2 C-1 0.5 -0.78 0.68 -0.5 0.68 C-0.28 0.68 -0.12 0.58 -0.06 0.45 Q-0.08 0.8 -0.3 1 L0.3 1 Q0.08 0.8 0.06 0.45 C0.12 0.58 0.28 0.68 0.5 0.68 C0.78 0.68 1 0.5 1 0.2 C1 -0.25 0.3 -0.6 0 -1 Z" transform="translate(138.0 100.0) rotate(90) scale(22)" fill="#E9CC7A"/><path d="M0 -1 Q0.2 -0.38 0.72 0 Q0.2 0.38 0 1 Q-0.2 0.38 -0.72 0 Q-0.2 -0.38 0 -1 Z" transform="translate(100.0 138.0) rotate(180) scale(22)" fill="#C8574B"/><path d="M-0.4 -0.52 A0.4 0.4 0 1 0 0.4 -0.52 A0.4 0.4 0 1 0 -0.4 -0.52 Z M-0.92 0.12 A0.4 0.4 0 1 0 -0.12 0.12 A0.4 0.4 0 1 0 -0.92 0.12 Z M0.12 0.12 A0.4 0.4 0 1 0 0.92 0.12 A0.4 0.4 0 1 0 0.12 0.12 Z M-0.25 0.05 A0.25 0.25 0 1 0 0.25 0.05 A0.25 0.25 0 1 0 -0.25 0.05 Z M-0.07 0.2 Q-0.08 0.75 -0.3 1 L0.3 1 Q0.08 0.75 0.07 0.2 Z" transform="translate(62.0 100.0) rotate(270) scale(22)" fill="#E9CC7A"/></svg></span>
+    <span class="head"><span class="gname">Classique</span><span class="chips"><span class="chip">Jeux traditionnels</span><span class="chip">2 à 8 joueurs</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">Deux jeux de 52 cartes et 4 jokers : de quoi jouer à tous les jeux de cartes traditionnels.</p>
+    <p>Chaque carte porte un petit repère <strong>A</strong> ou <strong>B</strong> à côté de sa valeur. Pour un jeu qui n'utilise qu'un paquet, garde seulement les cartes A (ou seulement les B).</p>
+<table>
+<thead>
+<tr>
+<th>Jeu</th>
+<th>Cartes à garder</th>
+<th>Joueurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bataille</td>
+<td>1 paquet de 52</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Président</td>
+<td>1 paquet de 52 (+ 2 jokers si on veut)</td>
+<td>3 à 7</td>
+</tr>
+<tr>
+<td>Belote</td>
+<td>1 paquet, du 7 à l'As (32 cartes)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Poker</td>
+<td>1 paquet de 52</td>
+<td>2 à 8</td>
+</tr>
+<tr>
+<td>Rami</td>
+<td>2 paquets + 4 jokers (108 cartes)</td>
+<td>2 à 6</td>
+</tr>
+<tr>
+<td>Canasta</td>
+<td>2 paquets + 4 jokers (108 cartes)</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bataille (2 joueurs)</strong> : distribue tout le paquet. Chacun retourne en même temps sa carte du dessus ; la plus forte (l'As est la plus forte) remporte les deux. En cas d'égalité, chacun pose une carte cachée puis une visible : la plus forte remporte tout le tas. Celui qui récupère toutes les cartes gagne.</p>
+<p><strong>Président (3 à 7 joueurs)</strong> : distribue tout le paquet. Le premier joueur pose une carte, ou plusieurs cartes de même valeur. Chacun à son tour doit poser le même nombre de cartes, d'une valeur plus forte, ou passer. Quand tout le monde passe, le dernier à avoir joué ramène le tas et relance. Ordre des valeurs : 3 (la plus faible) jusqu'à l'As, puis le 2 (la plus forte). Le premier qui n'a plus de cartes devient Président ; le dernier est le Trou du cul et donne ses 2 meilleures cartes au Président à la manche suivante, qui lui rend 2 cartes de son choix.</p>
+  </div>
+</details>
+<details class="drawer" id="plein-gaz" name="jeux" style="--game:#D9C3A0">
+  <summary>
+    <span class="num">04</span>
+    <span class="medal"><svg width="40" height="40" viewBox="0 0 200 200" fill="none" stroke="#2A1B10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><path d="M30 140 L30 124 Q34 112 52 110 L72 92 Q80 86 96 86 L124 86 Q134 86 142 96 L156 110 Q172 112 174 124 L174 140 L160 140 A18 18 0 0 0 124 140 L80 140 A18 18 0 0 0 44 140 Z"/><path d="M78 108 L88 94 L108 94 L108 108 Z M114 108 L114 94 L126 94 Q132 94 138 104 L140 108 Z"/><circle cx="62" cy="142" r="14"/><circle cx="62" cy="142" r="5"/><circle cx="142" cy="142" r="14"/><circle cx="142" cy="142" r="5"/><circle cx="168" cy="120" r="3"/><path d="M8 112 L22 112 M4 124 L20 124 M10 136 L22 136 M20 160 L180 160"/></svg></span>
+    <span class="head"><span class="gname">Plein Gaz</span><span class="chips"><span class="chip">2 à 4 joueurs</span><span class="chip">≈ 30 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">Une course : le premier à boucler exactement 800 km gagne, pendant que les autres essaient de le faire sortir de la route.</p>
+    <p><strong>Mise en place</strong> : chacun reçoit 6 cartes. Le reste forme la pioche. Au départ, toutes les voitures sont à l'arrêt.</p>
+<p><strong>Devant toi</strong>, trois emplacements : la <strong>piste</strong> (l'état de ta voiture), la <strong>vitesse</strong> et tes <strong>kilomètres</strong>.</p>
+<p><strong>À ton tour</strong> : pioche 1 carte, puis pose 1 carte ou jette-en 1 sur la défausse. Tu as toujours 6 cartes en main à la fin de ton tour.</p>
+<p><strong>Rouler</strong></p>
+<ul>
+<li>Pour poser des kilomètres, ta piste doit montrer un <strong>Drapeau vert</strong>.</li>
+<li>Les cartes distance (25, 50, 75, 100, 200 km) s'additionnent. Au plus deux cartes 200 km par manche.</li>
+<li>Il faut finir pile à 800 km : impossible de dépasser.</li>
+</ul>
+<p><strong>Attaques, parades et protections</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attaque (chez un adversaire)</th>
+<th>Parade (chez toi)</th>
+<th>Protection (pour toute la partie)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tonneau</td>
+<td>Dépanneuse</td>
+<td>Réflexes de pilote</td>
+</tr>
+<tr>
+<td>Réservoir vide</td>
+<td>Le plein</td>
+<td>Voiture électrique</td>
+</tr>
+<tr>
+<td>Clous sur la route</td>
+<td>Roue neuve</td>
+<td>Protection crevaison</td>
+</tr>
+<tr>
+<td>Drapeau rouge</td>
+<td>Drapeau vert</td>
+<td>Sirène de police</td>
+</tr>
+<tr>
+<td>Zone de travaux</td>
+<td>Fin des travaux</td>
+<td>Sirène de police</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Attaque</strong> : pose-la sur la piste d'un adversaire qui roule. Il est bloqué jusqu'à ce qu'il pose la parade. La Zone de travaux se pose sur sa vitesse : tant qu'elle reste, il ne peut poser que des 25 et 50 km.</li>
+<li><strong>Parade</strong> : pose-la sur ta propre piste. Après une Dépanneuse, Le plein ou une Roue neuve, il te faut encore un Drapeau vert pour repartir.</li>
+<li><strong>Protection</strong> : pose-la devant toi, face visible ; plus personne ne peut te faire cette attaque. La Sirène de police te protège du Drapeau rouge et de la Zone de travaux, et te permet de rouler sans Drapeau vert. Après avoir posé une protection, tu rejoues.</li>
+</ul>
+<p><strong>Riposte</strong> : si un adversaire t'attaque alors que tu as la protection correspondante en main, pose-la tout de suite, même hors de ton tour. L'attaque est annulée et c'est à toi de jouer.</p>
+<p><strong>Fin de la manche</strong> : dès qu'un joueur atteint 800 km pile. Si la pioche est vide, on continue sans piocher jusqu'à ce que personne ne puisse plus jouer.</p>
+<p><strong>Score</strong> : 1 point par km parcouru, 100 points par protection posée, 200 par Riposte, 300 pour celui qui boucle les 800 km. En plusieurs manches, le premier à 3 000 points gagne.</p>
+  </div>
+</details>
+<details class="drawer" id="odds" name="jeux" style="--game:#6D4AA8">
+  <summary>
+    <span class="num">05</span>
+    <span class="medal"><div style="width:40px; height:40px; border-radius:50%; background:#111111; display:flex; align-items:center; justify-content:center"><svg width="32" height="32" viewBox="0 0 200 200" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><path d="M44 40 Q30 150 100 166 Q170 150 156 40"/><path d="M64 40 Q54 136 100 148 Q146 136 136 40"/><path d="M44 40 L64 40 M136 40 L156 40"/><circle cx="50" cy="60" r="2.6"/><circle cx="48" cy="84" r="2.6"/><circle cx="52" cy="108" r="2.6"/><circle cx="64" cy="132" r="2.6"/><circle cx="136" cy="132" r="2.6"/><circle cx="148" cy="108" r="2.6"/><circle cx="152" cy="84" r="2.6"/><circle cx="150" cy="60" r="2.6"/><path d="M100 86 Q104 110 114 124" stroke-width="4"/><path d="M0 0 C -14 -6 -16 -24 -6 -26 C -2 -27 0 -22 0 -19 C 0 -22 2 -27 6 -26 C 16 -24 14 -6 0 0 Z" transform="translate(100 86) rotate(45) scale(1.0)" stroke-width="4"/><path d="M0 0 C -14 -6 -16 -24 -6 -26 C -2 -27 0 -22 0 -19 C 0 -22 2 -27 6 -26 C 16 -24 14 -6 0 0 Z" transform="translate(100 86) rotate(135) scale(1.0)" stroke-width="4"/><path d="M0 0 C -14 -6 -16 -24 -6 -26 C -2 -27 0 -22 0 -19 C 0 -22 2 -27 6 -26 C 16 -24 14 -6 0 0 Z" transform="translate(100 86) rotate(225) scale(1.0)" stroke-width="4"/><path d="M0 0 C -14 -6 -16 -24 -6 -26 C -2 -27 0 -22 0 -19 C 0 -22 2 -27 6 -26 C 16 -24 14 -6 0 0 Z" transform="translate(100 86) rotate(315) scale(1.0)" stroke-width="4"/><path d="M30 156 L30 164 M26 160 L34 160"/><path d="M172 162 L172 170 M168 166 L176 166"/></svg></div></span>
+    <span class="head"><span class="gname">Odds</span><span class="chips"><span class="chip">3 à 10 joueurs</span><span class="chip">≈ 20 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">Un jeu de nerfs : tu prends des cartes tant que tu oses, mais un chiffre en double et tu perds tout ce que tu as amassé dans la manche.</p>
+    <p>Le paquet contient un 0, un 1, deux 2, trois 3… jusqu'à douze 12 : plus un chiffre est gros, plus il est fréquent, donc risqué. S'y ajoutent 9 cartes action (3 Bloqué, 2 Tirage de trois cartes, 4 Une vie supplémentaire) et 7 bonus.</p>
+<p><strong>Une manche</strong></p>
+<ol>
+<li>Le donneur pose une carte face visible devant chaque joueur.</li>
+<li>Puis, chacun son tour, il demande à chaque joueur encore en course : <strong>« Encore ou stop ? »</strong></li>
+<li><strong>Encore</strong> : tu reçois une nouvelle carte face visible. <strong>Stop</strong> : tu gardes tes points de la manche et tu ne reçois plus rien.</li>
+<li>La manche continue jusqu'à ce que plus personne ne soit en course.</li>
+</ol>
+<p><strong>Sauté !</strong> Si tu reçois un chiffre que tu as déjà devant toi, tu es sauté : 0 point pour cette manche.</p>
+<p><strong>Jackpot !</strong> Si tu réunis 6 chiffres différents, la manche s'arrête aussitôt pour tout le monde et tu gagnes 20 points de plus.</p>
+<p><strong>Les cartes action</strong> : quand tu en reçois une, elle s'applique tout de suite.</p>
+<table>
+<thead>
+<tr>
+<th>Carte</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bloqué</td>
+<td>Donne-la à un joueur en course, toi compris : il s'arrête et garde ses points.</td>
+</tr>
+<tr>
+<td>Tirage de trois cartes</td>
+<td>Donne-la à un joueur en course, toi compris : il reçoit 3 cartes d'affilée, une par une.</td>
+</tr>
+<tr>
+<td>Une vie supplémentaire</td>
+<td>Garde-la. La prochaine fois que tu reçois un chiffre en double, défausse ce chiffre et cette carte, et reste en course. Tu n'en gardes qu'une à la fois : une deuxième va à un autre joueur en course.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Les bonus</strong> (+1, +3, +5, +7, +9, +11) s'ajoutent à ton score de la manche. Le <strong>×2</strong> double le total de tes chiffres, avant les autres bonus. Les bonus ne comptent pas pour le Jackpot, et ils sont perdus si tu es sauté.</p>
+<p><strong>Score de la manche</strong> : total des chiffres (doublé avec le ×2) + bonus + 20 en cas de Jackpot.</p>
+<p><strong>Fin de la partie</strong> : à la fin d'une manche, si un joueur a 200 points ou plus, la partie s'arrête. Le plus gros total gagne.</p>
+  </div>
+</details>
+<details class="drawer" id="tarot" name="jeux" style="--game:#241A3D">
+  <summary>
+    <span class="num">06</span>
+    <span class="medal"><svg width="40" height="40" viewBox="0 0 200 200" fill="none" stroke="#EADBB8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><path d="M136.5 128.9 L136.1 129.6 L135.6 130.4 L135.2 131.1 L134.8 131.9 L134.3 132.6 L133.8 133.4 L133.4 134.1 L132.9 134.8 L132.4 135.5 L131.8 136.2 L131.3 136.9 L130.8 137.6 L130.2 138.3 L129.6 138.9 L129.0 139.6 L128.5 140.2 L127.8 140.9 L127.2 141.5 L126.6 142.1 L126.0 142.7 L125.3 143.3 L124.7 143.8 L124.0 144.4 L123.3 145.0 L122.6 145.5 L122.0 146.0 L121.3 146.6 L120.5 147.1 L119.8 147.5 L119.1 148.0 L118.4 148.5 L117.6 148.9 L116.9 149.4 L116.1 149.8 L115.3 150.2 L114.5 150.6 L113.8 151.0 L113.0 151.4 L112.2 151.7 L111.4 152.1 L110.6 152.4 L109.8 152.7 L108.9 153.0 L108.1 153.3 L107.3 153.6 L106.5 153.9 L105.6 154.1 L104.8 154.3 L103.9 154.6 L103.1 154.8 L102.2 154.9 L101.4 155.1 L100.5 155.3 L99.7 155.4 L98.8 155.5 L97.9 155.6 L97.1 155.7 L96.2 155.8 L95.3 155.9 L94.4 155.9 L93.6 156.0 L92.7 156.0 L91.8 156.0 L91.0 156.0 L90.1 156.0 L89.2 155.9 L88.3 155.9 L87.5 155.8 L86.6 155.7 L85.7 155.6 L84.9 155.5 L84.0 155.4 L83.2 155.2 L82.3 155.0 L81.4 154.9 L80.6 154.7 L79.7 154.5 L78.9 154.3 L78.1 154.0 L77.2 153.8 L76.4 153.5 L75.6 153.2 L74.7 152.9 L73.9 152.6 L73.1 152.3 L72.3 152.0 L71.5 151.6 L70.7 151.2 L69.9 150.9 L69.1 150.5 L68.4 150.1 L67.6 149.6 L66.9 149.2 L66.1 148.8 L65.4 148.3 L64.6 147.8 L63.9 147.4 L63.2 146.9 L62.5 146.4 L61.8 145.8 L61.1 145.3 L60.4 144.8 L59.7 144.2 L59.1 143.6 L58.4 143.0 L57.8 142.5 L57.1 141.8 L56.5 141.2 L55.9 140.6 L55.3 140.0 L54.7 139.3 L54.2 138.7 L53.6 138.0 L53.0 137.3 L52.5 136.6 L52.0 136.0 L51.4 135.3 L50.9 134.5 L50.5 133.8 L50.0 133.1 L49.5 132.4 L49.1 131.6 L48.6 130.9 L48.2 130.1 L47.8 129.3 L47.4 128.5 L47.0 127.8 L46.6 127.0 L46.3 126.2 L45.9 125.4 L45.6 124.6 L45.3 123.8 L45.0 122.9 L44.7 122.1 L44.4 121.3 L44.1 120.5 L43.9 119.6 L43.7 118.8 L43.4 117.9 L43.2 117.1 L43.1 116.2 L42.9 115.4 L42.7 114.5 L42.6 113.7 L42.5 112.8 L42.4 111.9 L42.3 111.1 L42.2 110.2 L42.1 109.3 L42.1 108.4 L42.0 107.6 L42.0 106.7 L42.0 105.8 L42.0 105.0 L42.0 104.1 L42.1 103.2 L42.1 102.3 L42.2 101.5 L42.3 100.6 L42.4 99.7 L42.5 98.9 L42.6 98.0 L42.8 97.2 L43.0 96.3 L43.1 95.4 L43.3 94.6 L43.5 93.7 L43.7 92.9 L44.0 92.1 L44.2 91.2 L44.5 90.4 L44.8 89.6 L45.1 88.7 L45.4 87.9 L45.7 87.1 L46.0 86.3 L46.4 85.5 L46.8 84.7 L47.1 83.9 L47.5 83.1 L47.9 82.4 L48.4 81.6 L48.8 80.9 L49.2 80.1 L49.7 79.4 L50.2 78.6 L50.6 77.9 L51.1 77.2 L51.6 76.5 L52.2 75.8 L52.7 75.1 L53.2 74.4 L53.8 73.7 L54.4 73.1 L55.0 72.4 L55.5 71.8 L56.2 71.1 L56.8 70.5 L57.4 69.9 L58.0 69.3 L58.7 68.7 L59.3 68.2 L60.0 67.6 L60.7 67.0 L61.4 66.5 L62.0 66.0 L62.7 65.4 L63.5 64.9 L64.2 64.5 L64.9 64.0 L65.6 63.5 L66.4 63.1 L67.1 62.6 L67.9 62.2 L68.7 61.8 L69.5 61.4 L70.2 61.0 L71.0 60.6 L71.8 60.3 L72.6 59.9 L73.4 59.6 L74.2 59.3 L75.1 59.0 L75.9 58.7 L76.7 58.4 L77.5 58.1"/><circle cx="104" cy="96" r="46"/><path d="M74 96 Q104 66 134 96 Q104 126 74 96 Z" fill="none"/><circle cx="104" cy="96" r="11"/><circle cx="104" cy="96" r="4.4" fill="#EADBB8"/><path d="M85.2 85.1 L81.7 78.0 M93.6 81.2 L91.6 71.7 M104.0 79.8 L104.0 69.5 M114.4 81.2 L116.4 71.7 M122.8 85.1 L126.3 78.0"/></svg></span>
+    <span class="head"><span class="gname">Tarot</span><span class="chips"><span class="chip">3 à 5 joueurs</span><span class="chip">≈ 45 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">Le tarot traditionnel : un joueur, le preneur, affronte les autres et doit récolter assez de points dans ses plis.</p>
+    <p>Le paquet : 4 familles de 14 cartes (1 à 10, Valet, Cavalier, Dame, Roi), 21 atouts numérotés et l'Excuse. Trois cartes sont des <strong>bouts</strong> : le Petit (atout 1), le 21 et l'Excuse.</p>
+<p><strong>Distribution</strong></p>
+<table>
+<thead>
+<tr>
+<th>Joueurs</th>
+<th>Cartes par joueur</th>
+<th>Chien</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>24</td>
+<td>6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>18</td>
+<td>6</td>
+</tr>
+<tr>
+<td>5</td>
+<td>15</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Les enchères</strong> : chacun à son tour passe ou annonce un contrat plus fort que le précédent. Le plus fort devient le preneur.</p>
+<table>
+<thead>
+<tr>
+<th>Contrat</th>
+<th>Le chien</th>
+<th>Points multipliés par</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Petite</td>
+<td>Le preneur le prend et écarte autant de cartes</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Garde</td>
+<td>Pareil</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Garde sans</td>
+<td>Il va au preneur sans être regardé</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Garde contre</td>
+<td>Il va aux adversaires sans être regardé</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p>À 5 joueurs, le preneur nomme un Roi : celui qui l'a joue secrètement avec lui.</p>
+<p><strong>Le jeu des plis</strong></p>
+<ul>
+<li>Tu dois jouer la famille demandée. Tu n'en as pas ? Tu dois couper avec un atout. Tu n'as pas d'atout ? Tu joues ce que tu veux.</li>
+<li>Quand on joue de l'atout, il faut monter au-dessus de l'atout le plus fort déjà posé si tu le peux.</li>
+<li>L'Excuse se joue à tout moment, ne gagne jamais le pli et reste à son propriétaire (il donne une petite carte en échange).</li>
+</ul>
+<p><strong>Compter</strong> : bouts et Rois valent 4,5 points, Dames 3,5, Cavaliers 2,5, Valets 1,5, toutes les autres 0,5.</p>
+<table>
+<thead>
+<tr>
+<th>Bouts du preneur</th>
+<th>Points à atteindre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>56</td>
+</tr>
+<tr>
+<td>1</td>
+<td>51</td>
+</tr>
+<tr>
+<td>2</td>
+<td>41</td>
+</tr>
+<tr>
+<td>3</td>
+<td>36</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Score</strong> : (25 + l'écart entre les points faits et les points à atteindre) × le multiplicateur du contrat. Chaque adversaire paie ce montant au preneur s'il réussit, et le reçoit s'il échoue. Bonus : 10 points (× multiplicateur) si le Petit gagne le dernier pli.</p>
+  </div>
+</details>
+<details class="drawer" id="deminage" name="jeux" style="--game:#2F3E8C">
+  <summary>
+    <span class="num">07</span>
+    <span class="medal"><div style="position:relative; width:40px; height:40px"><div style="position:absolute; left:-5px; top:-5px; opacity:0.25"><svg width="49" height="49" viewBox="0 0 200 200" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><circle cx="92" cy="118" r="58"/><path d="M141 55 L155 69 L141 83 L127 69 Z"/><path d="M148 62 C160 50 156 36 170 30"/><path d="M174 14 L174 21 M174 35 L174 42 M160 28 L167 28 M181 28 L188 28 M164 18 L169 23 M184 38 L179 33 M184 18 L179 23 M164 38 L169 33"/><circle cx="92" cy="118" r="50"/><path d="M92.0 77.0 L92.0 70.0 M96.6 74.2 L97.0 70.3 M101.1 75.0 L102.0 71.0 M105.6 76.2 L106.8 72.3 M109.9 77.8 L111.5 74.1 M112.5 82.5 L116.0 76.4 M117.9 82.4 L120.2 79.2 M121.4 85.3 L124.1 82.3 M124.7 88.6 L127.7 85.9 M127.6 92.1 L130.8 89.8 M127.5 97.5 L133.6 94.0 M132.2 100.1 L135.9 98.5 M133.8 104.4 L137.7 103.2 M135.0 108.9 L139.0 108.0 M135.8 113.4 L139.7 113.0 M133.0 118.0 L140.0 118.0 M135.8 122.6 L139.7 123.0 M135.0 127.1 L139.0 128.0 M133.8 131.6 L137.7 132.8 M132.2 135.9 L135.9 137.5 M127.5 138.5 L133.6 142.0 M127.6 143.9 L130.8 146.2 M124.7 147.4 L127.7 150.1 M121.4 150.7 L124.1 153.7 M117.9 153.6 L120.2 156.8 M112.5 153.5 L116.0 159.6 M109.9 158.2 L111.5 161.9 M105.6 159.8 L106.8 163.7 M101.1 161.0 L102.0 165.0 M96.6 161.8 L97.0 165.7 M92.0 159.0 L92.0 166.0 M87.4 161.8 L87.0 165.7 M82.9 161.0 L82.0 165.0 M78.4 159.8 L77.2 163.7 M74.1 158.2 L72.5 161.9 M71.5 153.5 L68.0 159.6 M66.1 153.6 L63.8 156.8 M62.6 150.7 L59.9 153.7 M59.3 147.4 L56.3 150.1 M56.4 143.9 L53.2 146.2 M56.5 138.5 L50.4 142.0 M51.8 135.9 L48.1 137.5 M50.2 131.6 L46.3 132.8 M49.0 127.1 L45.0 128.0 M48.2 122.6 L44.3 123.0 M51.0 118.0 L44.0 118.0 M48.2 113.4 L44.3 113.0 M49.0 108.9 L45.0 108.0 M50.2 104.4 L46.3 103.2 M51.8 100.1 L48.1 98.5 M56.5 97.5 L50.4 94.0 M56.4 92.1 L53.2 89.8 M59.3 88.6 L56.3 85.9 M62.6 85.3 L59.9 82.3 M66.1 82.4 L63.8 79.2 M71.5 82.5 L68.0 76.4 M74.1 77.8 L72.5 74.1 M78.4 76.2 L77.2 72.3 M82.9 75.0 L82.0 71.0 M87.4 74.2 L87.0 70.3"/><path d="M92 118 L70.7 103.1 M92 118 L126.6 98.0"/><circle cx="92" cy="118" r="3" fill="#FFFFFF"/><path d="M34 112 L28 112 L28 124 L34 124 M28 115 L25 115 L25 121 L28 121"/><text x="92" y="97" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="9" letter-spacing="2.2" fill="#FFFFFF" stroke="none">BORING</text></svg></div><div style="position:absolute; left:-2px; top:-2px; opacity:0.45"><svg width="44" height="44" viewBox="0 0 200 200" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><circle cx="92" cy="118" r="58"/><path d="M141 55 L155 69 L141 83 L127 69 Z"/><path d="M148 62 C160 50 156 36 170 30"/><path d="M174 14 L174 21 M174 35 L174 42 M160 28 L167 28 M181 28 L188 28 M164 18 L169 23 M184 38 L179 33 M184 18 L179 23 M164 38 L169 33"/><circle cx="92" cy="118" r="50"/><path d="M92.0 77.0 L92.0 70.0 M96.6 74.2 L97.0 70.3 M101.1 75.0 L102.0 71.0 M105.6 76.2 L106.8 72.3 M109.9 77.8 L111.5 74.1 M112.5 82.5 L116.0 76.4 M117.9 82.4 L120.2 79.2 M121.4 85.3 L124.1 82.3 M124.7 88.6 L127.7 85.9 M127.6 92.1 L130.8 89.8 M127.5 97.5 L133.6 94.0 M132.2 100.1 L135.9 98.5 M133.8 104.4 L137.7 103.2 M135.0 108.9 L139.0 108.0 M135.8 113.4 L139.7 113.0 M133.0 118.0 L140.0 118.0 M135.8 122.6 L139.7 123.0 M135.0 127.1 L139.0 128.0 M133.8 131.6 L137.7 132.8 M132.2 135.9 L135.9 137.5 M127.5 138.5 L133.6 142.0 M127.6 143.9 L130.8 146.2 M124.7 147.4 L127.7 150.1 M121.4 150.7 L124.1 153.7 M117.9 153.6 L120.2 156.8 M112.5 153.5 L116.0 159.6 M109.9 158.2 L111.5 161.9 M105.6 159.8 L106.8 163.7 M101.1 161.0 L102.0 165.0 M96.6 161.8 L97.0 165.7 M92.0 159.0 L92.0 166.0 M87.4 161.8 L87.0 165.7 M82.9 161.0 L82.0 165.0 M78.4 159.8 L77.2 163.7 M74.1 158.2 L72.5 161.9 M71.5 153.5 L68.0 159.6 M66.1 153.6 L63.8 156.8 M62.6 150.7 L59.9 153.7 M59.3 147.4 L56.3 150.1 M56.4 143.9 L53.2 146.2 M56.5 138.5 L50.4 142.0 M51.8 135.9 L48.1 137.5 M50.2 131.6 L46.3 132.8 M49.0 127.1 L45.0 128.0 M48.2 122.6 L44.3 123.0 M51.0 118.0 L44.0 118.0 M48.2 113.4 L44.3 113.0 M49.0 108.9 L45.0 108.0 M50.2 104.4 L46.3 103.2 M51.8 100.1 L48.1 98.5 M56.5 97.5 L50.4 94.0 M56.4 92.1 L53.2 89.8 M59.3 88.6 L56.3 85.9 M62.6 85.3 L59.9 82.3 M66.1 82.4 L63.8 79.2 M71.5 82.5 L68.0 76.4 M74.1 77.8 L72.5 74.1 M78.4 76.2 L77.2 72.3 M82.9 75.0 L82.0 71.0 M87.4 74.2 L87.0 70.3"/><path d="M92 118 L70.7 103.1 M92 118 L126.6 98.0"/><circle cx="92" cy="118" r="3" fill="#FFFFFF"/><path d="M34 112 L28 112 L28 124 L34 124 M28 115 L25 115 L25 121 L28 121"/><text x="92" y="97" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="9" letter-spacing="2.2" fill="#FFFFFF" stroke="none">BORING</text></svg></div><div style="position:absolute; left:0; top:0"><svg width="40" height="40" viewBox="0 0 200 200" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><circle cx="92" cy="118" r="58"/><path d="M141 55 L155 69 L141 83 L127 69 Z"/><path d="M148 62 C160 50 156 36 170 30"/><path d="M174 14 L174 21 M174 35 L174 42 M160 28 L167 28 M181 28 L188 28 M164 18 L169 23 M184 38 L179 33 M184 18 L179 23 M164 38 L169 33"/><circle cx="92" cy="118" r="50"/><path d="M92.0 77.0 L92.0 70.0 M96.6 74.2 L97.0 70.3 M101.1 75.0 L102.0 71.0 M105.6 76.2 L106.8 72.3 M109.9 77.8 L111.5 74.1 M112.5 82.5 L116.0 76.4 M117.9 82.4 L120.2 79.2 M121.4 85.3 L124.1 82.3 M124.7 88.6 L127.7 85.9 M127.6 92.1 L130.8 89.8 M127.5 97.5 L133.6 94.0 M132.2 100.1 L135.9 98.5 M133.8 104.4 L137.7 103.2 M135.0 108.9 L139.0 108.0 M135.8 113.4 L139.7 113.0 M133.0 118.0 L140.0 118.0 M135.8 122.6 L139.7 123.0 M135.0 127.1 L139.0 128.0 M133.8 131.6 L137.7 132.8 M132.2 135.9 L135.9 137.5 M127.5 138.5 L133.6 142.0 M127.6 143.9 L130.8 146.2 M124.7 147.4 L127.7 150.1 M121.4 150.7 L124.1 153.7 M117.9 153.6 L120.2 156.8 M112.5 153.5 L116.0 159.6 M109.9 158.2 L111.5 161.9 M105.6 159.8 L106.8 163.7 M101.1 161.0 L102.0 165.0 M96.6 161.8 L97.0 165.7 M92.0 159.0 L92.0 166.0 M87.4 161.8 L87.0 165.7 M82.9 161.0 L82.0 165.0 M78.4 159.8 L77.2 163.7 M74.1 158.2 L72.5 161.9 M71.5 153.5 L68.0 159.6 M66.1 153.6 L63.8 156.8 M62.6 150.7 L59.9 153.7 M59.3 147.4 L56.3 150.1 M56.4 143.9 L53.2 146.2 M56.5 138.5 L50.4 142.0 M51.8 135.9 L48.1 137.5 M50.2 131.6 L46.3 132.8 M49.0 127.1 L45.0 128.0 M48.2 122.6 L44.3 123.0 M51.0 118.0 L44.0 118.0 M48.2 113.4 L44.3 113.0 M49.0 108.9 L45.0 108.0 M50.2 104.4 L46.3 103.2 M51.8 100.1 L48.1 98.5 M56.5 97.5 L50.4 94.0 M56.4 92.1 L53.2 89.8 M59.3 88.6 L56.3 85.9 M62.6 85.3 L59.9 82.3 M66.1 82.4 L63.8 79.2 M71.5 82.5 L68.0 76.4 M74.1 77.8 L72.5 74.1 M78.4 76.2 L77.2 72.3 M82.9 75.0 L82.0 71.0 M87.4 74.2 L87.0 70.3"/><path d="M92 118 L70.7 103.1 M92 118 L126.6 98.0"/><circle cx="92" cy="118" r="3" fill="#FFFFFF"/><path d="M34 112 L28 112 L28 124 L34 124 M28 115 L25 115 L25 121 L28 121"/><text x="92" y="97" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="9" letter-spacing="2.2" fill="#FFFFFF" stroke="none">BORING</text></svg></div></div></span>
+    <span class="head"><span class="gname">Déminage</span><span class="chips"><span class="chip">4 à 8 joueurs</span><span class="chip">≈ 15 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">Deux équipes secrètes : les Policiers doivent couper tous les fils de désamorçage, les Saboteurs veulent faire sauter la bombe ou gagner du temps.</p>
+    <p><strong>Les rôles</strong> : distribue un rôle caché à chacun. Personne ne montre le sien.</p>
+<table>
+<thead>
+<tr>
+<th>Joueurs</th>
+<th>Policiers</th>
+<th>Saboteurs</th>
+<th>Rôle en trop (mis de côté sans le regarder)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>5</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>5</td>
+<td>3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Les fils</strong> : prends autant de Fils coupés que de joueurs, la Bombe, et complète avec des Fils intacts pour avoir 5 cartes par joueur. Range les autres.</p>
+<p><strong>Une manche</strong></p>
+<ol>
+<li>Mélange les fils et distribues-en le même nombre à chacun (5 à la première manche).</li>
+<li>Chacun regarde ses fils en secret, les mélange et les pose face cachée devant lui.</li>
+<li>Chacun annonce combien il a de Fils coupés et s'il a la Bombe. On a le droit de mentir.</li>
+<li>Un joueur tiré au sort prend la pince : il retourne un fil devant un autre joueur. Ce joueur prend la pince et coupe à son tour chez quelqu'un d'autre.</li>
+<li>La manche s'arrête après autant de coupes qu'il y a de joueurs.</li>
+<li>On ramène les fils encore cachés, on les mélange et on en redistribue un de moins à chacun. La pince reste au dernier joueur coupé.</li>
+</ol>
+<p><strong>Qui gagne ?</strong></p>
+<ul>
+<li>Les <strong>Policiers</strong>, dès que tous les Fils coupés sont retournés.</li>
+<li>Les <strong>Saboteurs</strong>, dès que la Bombe est retournée, ou si les Fils coupés ne sont pas tous trouvés à la fin de la 4e manche.</li>
+</ul>
+<p>En fin de partie, tout le monde révèle son rôle.</p>
+  </div>
+</details>
+<details class="drawer" id="tueur-en-serie" name="jeux" style="--game:#0B0B12">
+  <summary>
+    <span class="num">08</span>
+    <span class="medal"><svg width="40" height="40" viewBox="0 0 200 200" fill="none" stroke="#FFE8F6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; filter: drop-shadow(0 0 2px #FF3EA5) drop-shadow(0 0 6px #FF3EA5)"><g color="#FFE8F6"><path d="M100 12 Q146 16 162 74 Q172 118 158 150 L186 192 L14 192 L42 150 Q28 118 38 74 Q54 16 100 12 Z" fill="currentColor"/><path d="M100 46 Q140 48 144 98 Q142 148 100 160 Q58 148 56 98 Q60 48 100 46 Z" fill="#0B0B12" stroke="#0B0B12"/><g transform="translate(81 89) scale(1.0) translate(-81 -89)"><path d="M68 94 Q81 80 94 94 Q81 88 68 94 Z" fill="currentColor"/></g><g transform="translate(200 0) scale(-1 1)"><g transform="translate(81 89) scale(1.0) translate(-81 -89)"><path d="M68 94 Q81 80 94 94 Q81 88 68 94 Z" fill="currentColor"/></g></g></g></svg></span>
+    <span class="head"><span class="gname">Tueur en série</span><span class="chips"><span class="chip">6 à 24 joueurs</span><span class="chip">30 à 60 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">La nuit, des tueurs frappent en secret ; le jour, la ville débat et vote pour éliminer celui qu&#x27;elle soupçonne.</p>
+    <p><strong>Préparer</strong> : le Commissaire ne joue pas de rôle, il mène la partie. Il choisit autant de cartes que de joueurs, les mélange et en distribue une à chacun, face cachée.</p>
+<table>
+<thead>
+<tr>
+<th>Joueurs</th>
+<th>Tueurs</th>
+<th>Rôles spéciaux conseillés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 à 8</td>
+<td>2</td>
+<td>Médium + 1 ou 2 autres</td>
+</tr>
+<tr>
+<td>9 à 12</td>
+<td>3</td>
+<td>3 à 5</td>
+</tr>
+<tr>
+<td>13 et plus</td>
+<td>4</td>
+<td>Autant qu'on veut</td>
+</tr>
+</tbody>
+</table>
+<p>Le reste des places = des Citoyens. Celui qui reçoit <strong>Rôle au choix</strong> dit en secret au Commissaire quel rôle non distribué il prend.</p>
+<p><strong>La nuit</strong> : « La ville s'endort », tout le monde ferme les yeux. Le Commissaire réveille les rôles un par un, dans cet ordre :</p>
+<ol>
+<li><em>Première nuit seulement</em> : l'Entremetteur désigne les deux Amoureux (le Commissaire leur touche l'épaule, ils se regardent) ; le Témoin apprend un joueur qui n'est pas tueur ; l'Agent double apprend un tueur.</li>
+<li>Le Garde du corps protège un joueur (pas lui-même).</li>
+<li>Les Tueurs se réveillent et choisissent ensemble une victime.</li>
+<li>Le Psychopathe, une nuit sur deux, choisit sa propre victime.</li>
+<li>Le Médium découvre le rôle d'un joueur.</li>
+<li>Le Détective désigne 2 joueurs ; le Commissaire lui dit s'ils sont dans le même camp.</li>
+<li>Le Délateur désigne un joueur qui ne votera pas le lendemain.</li>
+<li>Le Médecin légiste apprend qui est visé ; une fois dans la partie il peut le sauver, une fois il peut tuer quelqu'un.</li>
+<li>Le Maître-chien peut, une fois dans la partie, faire flairer un joueur : si c'est un tueur, le chien aboiera au réveil.</li>
+</ol>
+<p><strong>Le jour</strong> : « La ville se réveille ». Le Commissaire annonce les victimes, qui révèlent leur carte et ne parlent plus. Puis tout le monde débat et vote à main levée. Le joueur le plus désigné est éliminé et révèle sa carte ; en cas d'égalité, personne ne sort.</p>
+<p><strong>Pendant le vote</strong> : le Maire compte double ; l'Imposteur peut, une fois, voter à la place d'un autre ; le Martyr peut, une fois, prendre la place de l'éliminé. Si l'Innocent est éliminé, il n'y a pas de vote le lendemain. Si le Vétéran est éliminé, il désigne un joueur dont le camp est révélé. Le Justicier, quand il meurt, élimine un joueur de son choix. Si un Amoureux meurt, l'autre meurt aussi.</p>
+<p><strong>Qui gagne ?</strong></p>
+<ul>
+<li>Les <strong>Citoyens</strong>, quand tous les Tueurs et le Psychopathe sont éliminés.</li>
+<li>Les <strong>Tueurs</strong>, quand ils sont au moins aussi nombreux que les autres joueurs vivants.</li>
+<li>Le <strong>Psychopathe</strong>, s'il est le dernier vivant.</li>
+<li>Le <strong>Gourou</strong>, s'il est encore en vie à la fin, quel que soit le camp gagnant.</li>
+<li>Les <strong>Amoureux</strong> de camps différents, s'ils sont les deux derniers vivants.</li>
+</ul>
+  </div>
+</details>
+  <footer><div class="rule"></div>© 2026 Boring · Tous droits réservés</footer>
+</main>
+<script>
+// ouvre le tiroir demandé dans l'adresse (#odds…) et garde l'adresse à jour
+(function () {
+  function openFromHash() {
+    var d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({block: 'start'}); }
+  }
+  document.querySelectorAll('details.drawer').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) {
+        document.querySelectorAll('details.drawer[open]').forEach(function (o) { if (o !== d) o.open = false; });
+        history.replaceState(null, '', '#' + d.id);
+        setTimeout(function () { var r = d.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.4) d.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 60);
+      }
+    });
+  });
+  openFromHash(); window.addEventListener('hashchange', openFromHash);
+})();
+</script>
+</body>
+</html>
