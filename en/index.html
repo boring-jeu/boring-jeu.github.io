@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0C0E">
+<title>Boring — rules of the 16 games</title>
+<meta name="description" content="Boring: 1 deck, 16 games. Rules for Golf, Last, Classique, Plein Gaz, Odds, Tarot, Déminage, Tueur en série, Dernier debout, Bluff, Duel, Surenchère, Campagne, Silence, Bouchon and Middle.">
+<style>
+:root {
+  --bg: #0C0C0E; --panel: #141417; --line: rgba(201,168,106,0.28); --gold: #C9A86A; --gold-soft: #E3CFA4;
+  --text: #ECE7DE; --muted: #A9A39A;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { interpolate-size: allow-keywords; }
+body { margin: 0; background: var(--bg); background-image: radial-gradient(ellipse 120% 60% at 50% -10%, #23201A 0%, var(--bg) 60%); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
+.hero { position: relative; text-align: center; padding: 64px 20px 40px; }
+.tools { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; align-items: center; }
+.tools a { color: var(--gold); text-decoration: none; font-size: 12px; letter-spacing: 0.14em; font-weight: 600; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang a { padding: 6px 10px; }
+.lang a.on { background: var(--gold); color: #141417; }
+.pdf { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+.pdf:hover, .lang a:not(.on):hover { background: rgba(201,168,106,0.14); }
+.tg { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.tmedal { flex: none; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--gold); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
+.intro td { vertical-align: middle; } .intro td:nth-child(2) { white-space: nowrap; }
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  :root { --line: #CBB892; --gold: #8A6A2E; --gold-soft: #5A4A2E; --text: #1A1A1A; --muted: #555; color-scheme: light; }
+  body { background: #fff !important; color: #1A1A1A; font-size: 11.5pt; line-height: 1.5; }
+  .tools, .chev, .listen, .label { display: none !important; }
+  .hero { padding: 10px 0 18px; } .hero h1 { color: #111 !important; font-size: 54px; } .num { display: none !important; }
+  .intro p, .intro li, .content p, .content li, th, td { color: #1A1A1A !important; }
+  .content strong { color: #000 !important; }
+  .intro, .drawer { border: none !important; box-shadow: none !important; background: none !important; }
+  .intro::details-content, .drawer::details-content { height: auto !important; content-visibility: visible !important; }
+  .drawer { break-before: page; }
+  .drawer summary { padding: 0 0 8px; }
+  .gname { color: #111 !important; }
+  .chip { color: #5A4A2E !important; border-color: #CBB892 !important; }
+  .content { margin: 0; border-top: 1px solid #CBB892; }
+  table { display: table; overflow: visible; } tr { break-inside: avoid; }
+  footer { color: #555; }
+}
+.kicker { font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); }
+.hero h1 { margin: 14px 0 0; font-family: var(--sans); font-weight: 900; font-size: clamp(48px, 13vw, 84px); letter-spacing: 0.18em; line-height: 1; padding-left: 0.18em; color: #F5F1EA; }
+.rule { width: 64px; height: 1px; background: var(--gold); margin: 26px auto; }
+.hero p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--gold-soft); }
+.intro { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 30px; }
+.intro summary { padding: 14px 4px; justify-content: space-between; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+.intro summary::before { display: none; }
+.intro .chev { width: 28px; height: 28px; }
+.intro[open] .chev::after { transform: translate(-50%, -50%) rotate(0deg); }
+.intro::details-content { height: 0; overflow: hidden; transition: height .45s ease, content-visibility .45s allow-discrete; }
+.intro[open]::details-content { height: auto; }
+.intro-body { padding: 0 4px 10px; }
+.intro p, .intro li { color: #D8D2C8; }
+.intro ul { padding-left: 20px; }
+.label { font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px 4px; }
+.drawer { border: 1px solid var(--line); border-radius: 20px; background: var(--panel); margin-bottom: 12px; overflow: hidden; transition: border-color .3s, box-shadow .3s; }
+.listen { display: none; margin: 2px 0 20px; padding: 12px 14px 10px; border: 1px solid var(--line); border-radius: 14px; background: rgba(201,168,106,0.06); }
+.listen.ok { display: block; }
+.listen .lt { display: block; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.listen audio { display: block; width: 100%; height: 40px; margin-top: 8px; color-scheme: dark; }
+.drawer[open] { border-color: rgba(201,168,106,0.6); box-shadow: 0 18px 50px rgba(0,0,0,0.45); }
+summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 16px 20px; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: var(--game); box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
+summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; border-radius: 20px; }
+.num { font-family: var(--serif); font-size: 15px; color: var(--gold); width: 22px; flex: none; }
+.medal { width: 60px; height: 60px; flex: none; border-radius: 50%; background: var(--game); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1px var(--gold), 0 0 0 5px var(--panel), 0 0 0 6px var(--line); }
+.head { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.gname { font-family: var(--serif); font-size: 26px; line-height: 1.1; color: #F5F1EA; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { white-space: nowrap; }
+.chip { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; line-height: 1.6; }
+.chev { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid var(--line); position: relative; transition: transform .35s ease, background .3s; }
+.chev::before, .chev::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: var(--gold); transform: translate(-50%, -50%); }
+.chev::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .35s ease; }
+.drawer[open] .chev { background: rgba(201,168,106,0.12); }
+.drawer[open] .chev::after { transform: translate(-50%, -50%) rotate(0deg); }
+.drawer::details-content { height: 0; overflow: hidden; transition: height .45s ease, content-visibility .45s allow-discrete; }
+.drawer[open]::details-content { height: auto; }
+.content { padding: 4px 24px 22px; border-top: 1px solid var(--line); margin: 0 20px; padding-left: 4px; padding-right: 4px; }
+.lead { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--gold-soft); margin: 18px 0 10px; }
+.content h3 { font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin: 26px 0 6px; font-weight: 600; }
+.content p, .content li { color: #D8D2C8; }
+.content strong { color: #F5F1EA; }
+.content ul, .content ol { padding-left: 22px; }
+.content li { margin: 5px 0; }
+.content li::marker { color: var(--gold); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0; display: block; overflow-x: auto; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; color: #D8D2C8; }
+th { color: var(--gold); font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+footer { text-align: center; margin-top: 44px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+footer .rule { margin: 0 auto 18px; }
+@media (max-width: 460px) { .chip { letter-spacing: 0.03em; padding: 2px 7px; } .num { display: none; } .gname { font-size: 23px; } summary { gap: 13px; padding: 14px 16px; } .medal { width: 54px; height: 54px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav class="tools" aria-label="Langue et PDF">
+    <span class="lang"><a href="../" class="" hreflang="fr" lang="fr">FR</a><a href="./" class="on" hreflang="en" lang="en">EN</a></span>
+    <a class="pdf" href="../boring-rules.pdf" download title="Download all the rules as a PDF"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>PDF</a>
+  </nav>
+  <div class="kicker">1 deck · 16 games</div>
+  <h1>BORING</h1>
+  <div class="rule"></div>
+  <p>Game rules</p>
+</header>
+<main class="wrap">
+  <details class="intro"><summary><span>Before you play: which cards for which game</span><span class="chev" aria-hidden="true"></span></summary><div class="intro-body"><p>One deck of 150 cards, sixteen games: keep only the cards for the game you choose and put the rest away. The cards are printed in French: the rules below give the French name printed on each card, with its meaning in English.</p>
+<ul>
+<li><strong>Sorting with the numbers</strong>: every card has a number from 1 to 150 in its centre, in white on a black circle. Each game uses a run of consecutive cards: to play Bouchon, take cards 47 to 150. Keep the deck in number order and you only have to cut it at the right place.</li>
+<li><strong>The slices</strong>: each card is cut into 8 slices. Each slice is shared by two games, each with its own style: an original game on the first cards, then a new game on the following ones. Golf uses its slice on all 150 cards. Middle only uses the numbers in the centre.</li>
+<li><strong>Reading a card</strong>: only look at the slice of the game you are playing. The bottom half of the card is printed upside down: for Last, Plein Gaz, Odds, Déminage, Dernier debout, Duel, Surenchère and Silence, simply turn the deck around before playing. Values are printed in the corners, so you can read them in a fanned hand. A 6 or a 9 seen upside down is underlined.</li>
+<li><strong>The backs</strong>: all backs are identical, so nobody can guess a hidden card.</li>
+<li><strong>Shuffling</strong>: always shuffle well after sorting, then pick the first player at random. Play goes to the left unless stated otherwise.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Cards</th>
+<th>Players</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#f3e9d7"><svg class="nl-bluff" viewBox="0 0 100 100" width="25.294117647058822" height="25.294117647058822" style="display:block;overflow:visible"><style>.nl-bluff *{fill:none;stroke:#151515;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-bluff .f{fill:#d9a21b}.nl-bluff .n{stroke:none}.nl-bluff .bg{fill:#f3e9d7}.nl-bluff .w{stroke:#f3e9d7}.nl-bluff [data-front]{stroke:#f3e9d7;stroke-width:3;paint-order:stroke}.nl-bluff .t{fill:#151515;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><circle cx="50" cy="58" r="26"/><path class="f" d="M14 40 Q50 2 86 40 Q50 30 14 40 Z"/><circle cx="50" cy="24" r="4" class="bg n"/><path d="M26 48 L76 66" style="stroke-width:3"/><circle cx="40" cy="56" r="7" class="f"/><path d="M56 56 Q62 51 68 56"/><path d="M40 70 Q52 78 64 68"/></svg></span><span>Bluff</span></span></td>
+<td>109 to 150</td>
+<td>2 to 6</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#1f4f8f"><svg class="nl-bouchon" viewBox="0 0 100 100" width="22.552447552447553" height="22.552447552447553" style="display:block;overflow:visible"><style>.nl-bouchon *{fill:none;stroke:#eaf3ff;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-bouchon .f{fill:#eaf3ff}.nl-bouchon .n{stroke:none}.nl-bouchon .bg{fill:#1f4f8f}.nl-bouchon .w{stroke:#1f4f8f}.nl-bouchon [data-front]{stroke:#1f4f8f;stroke-width:3;paint-order:stroke}.nl-bouchon .t{fill:#eaf3ff;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><path d="M18 94 L42 14 M82 94 L58 14"/><path d="M50 92 V14" style="stroke-dasharray:6 7;stroke-width:3"/><g transform="translate(37.5 10) scale(.25)"><path class="f" d="M18 46 L28 26 H72 L82 46 Q90 48 90 56 V74 H76 V84 H62 V74 H38 V84 H24 V74 H10 V56 Q10 48 18 46 Z"/><path d="M30 44 L36 32 H64 L70 44 Z" class="bg n"/><circle cx="24" cy="58" r="6" class="bg n"/><circle cx="76" cy="58" r="6" class="bg n"/></g><g transform="translate(32 28) scale(.36)"><path class="f" d="M18 46 L28 26 H72 L82 46 Q90 48 90 56 V74 H76 V84 H62 V74 H38 V84 H24 V74 H10 V56 Q10 48 18 46 Z"/><path d="M30 44 L36 32 H64 L70 44 Z" class="bg n"/><circle cx="24" cy="58" r="6" class="bg n"/><circle cx="76" cy="58" r="6" class="bg n"/></g><g transform="translate(25 52) scale(.5)"><path class="f" d="M18 46 L28 26 H72 L82 46 Q90 48 90 56 V74 H76 V84 H62 V74 H38 V84 H24 V74 H10 V56 Q10 48 18 46 Z"/><path d="M30 44 L36 32 H64 L70 44 Z" class="bg n"/><circle cx="24" cy="58" r="6" class="bg n"/><circle cx="76" cy="58" r="6" class="bg n"/></g></svg></span><span>Bouchon</span></span></td>
+<td>47 to 150</td>
+<td>2 to 10</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#3f7f8e"><svg class="nl-campagne" viewBox="0 0 100 100" width="23.88888888888889" height="23.88888888888889" style="display:block;overflow:visible"><style>.nl-campagne *{fill:none;stroke:#fffaf0;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-campagne .f{fill:#fffaf0}.nl-campagne .n{stroke:none}.nl-campagne .bg{fill:#3f7f8e}.nl-campagne .w{stroke:#3f7f8e}.nl-campagne [data-front]{stroke:#3f7f8e;stroke-width:3;paint-order:stroke}.nl-campagne .t{fill:#fffaf0;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><path class="f n" d="M36 58 L28 92 L38 86 L44 94 L50 62 Z M64 58 L72 92 L62 86 L56 94 L50 62 Z"/><circle cx="50" cy="40" r="28" class="bg"/><circle cx="50" cy="40" r="20" style="stroke-dasharray:3 5"/><polygon class="f n" points="50,26 54,36 65,36 56,43 59,54 50,47 41,54 44,43 35,36 46,36"/></svg></span><span>Campagne</span></span></td>
+<td>79 to 150</td>
+<td>2 to 6</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#10362F"><svg width="42" height="42" viewBox="0 0 200 200" fill="none" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><path d="M0 0.95 C-0.35 0.6 -1 0.2 -1 -0.35 C-1 -0.75 -0.7 -0.95 -0.45 -0.95 C-0.2 -0.95 -0.05 -0.8 0 -0.62 C0.05 -0.8 0.2 -0.95 0.45 -0.95 C0.7 -0.95 1 -0.75 1 -0.35 C1 0.2 0.35 0.6 0 0.95 Z" transform="translate(100.0 62.0) rotate(0) scale(22)" fill="#C8574B"/><path d="M0 -1 C-0.3 -0.6 -1 -0.25 -1 0.2 C-1 0.5 -0.78 0.68 -0.5 0.68 C-0.28 0.68 -0.12 0.58 -0.06 0.45 Q-0.08 0.8 -0.3 1 L0.3 1 Q0.08 0.8 0.06 0.45 C0.12 0.58 0.28 0.68 0.5 0.68 C0.78 0.68 1 0.5 1 0.2 C1 -0.25 0.3 -0.6 0 -1 Z" transform="translate(138.0 100.0) rotate(90) scale(22)" fill="#E9CC7A"/><path d="M0 -1 Q0.2 -0.38 0.72 0 Q0.2 0.38 0 1 Q-0.2 0.38 -0.72 0 Q-0.2 -0.38 0 -1 Z" transform="translate(100.0 138.0) rotate(180) scale(22)" fill="#C8574B"/><path d="M-0.4 -0.52 A0.4 0.4 0 1 0 0.4 -0.52 A0.4 0.4 0 1 0 -0.4 -0.52 Z M-0.92 0.12 A0.4 0.4 0 1 0 -0.12 0.12 A0.4 0.4 0 1 0 -0.92 0.12 Z M0.12 0.12 A0.4 0.4 0 1 0 0.92 0.12 A0.4 0.4 0 1 0 0.12 0.12 Z M-0.25 0.05 A0.25 0.25 0 1 0 0.25 0.05 A0.25 0.25 0 1 0 -0.25 0.05 Z M-0.07 0.2 Q-0.08 0.75 -0.3 1 L0.3 1 Q0.08 0.75 0.07 0.2 Z" transform="translate(62.0 100.0) rotate(270) scale(22)" fill="#E9CC7A"/></svg></span><span>Classique</span></span></td>
+<td>1 to 108</td>
+<td>2 to 8</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#2F3E8C"><div style="position:relative; width:24px; height:24px"><div style="position:absolute; left:-3px; top:-3px; opacity:0.25"><svg width="29" height="29" viewBox="0 0 200 200" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><circle cx="92" cy="118" r="58"/><path d="M141 55 L155 69 L141 83 L127 69 Z"/><path d="M148 62 C160 50 156 36 170 30"/><path d="M174 14 L174 21 M174 35 L174 42 M160 28 L167 28 M181 28 L188 28 M164 18 L169 23 M184 38 L179 33 M184 18 L179 23 M164 38 L169 33"/><circle cx="92" cy="118" r="50"/><path d="M92.0 77.0 L92.0 70.0 M96.6 74.2 L97.0 70.3 M101.1 75.0 L102.0 71.0 M105.6 76.2 L106.8 72.3 M109.9 77.8 L111.5 74.1 M112.5 82.5 L116.0 76.4 M117.9 82.4 L120.2 79.2 M121.4 85.3 L124.1 82.3 M124.7 88.6 L127.7 85.9 M127.6 92.1 L130.8 89.8 M127.5 97.5 L133.6 94.0 M132.2 100.1 L135.9 98.5 M133.8 104.4 L137.7 103.2 M135.0 108.9 L139.0 108.0 M135.8 113.4 L139.7 113.0 M133.0 118.0 L140.0 118.0 M135.8 122.6 L139.7 123.0 M135.0 127.1 L139.0 128.0 M133.8 131.6 L137.7 132.8 M132.2 135.9 L135.9 137.5 M127.5 138.5 L133.6 142.0 M127.6 143.9 L130.8 146.2 M124.7 147.4 L127.7 150.1 M121.4 150.7 L124.1 153.7 M117.9 153.6 L120.2 156.8 M112.5 153.5 L116.0 159.6 M109.9 158.2 L111.5 161.9 M105.6 159.8 L106.8 163.7 M101.1 161.0 L102.0 165.0 M96.6 161.8 L97.0 165.7 M92.0 159.0 L92.0 166.0 M87.4 161.8 L87.0 165.7 M82.9 161.0 L82.0 165.0 M78.4 159.8 L77.2 163.7 M74.1 158.2 L72.5 161.9 M71.5 153.5 L68.0 159.6 M66.1 153.6 L63.8 156.8 M62.6 150.7 L59.9 153.7 M59.3 147.4 L56.3 150.1 M56.4 143.9 L53.2 146.2 M56.5 138.5 L50.4 142.0 M51.8 135.9 L48.1 137.5 M50.2 131.6 L46.3 132.8 M49.0 127.1 L45.0 128.0 M48.2 122.6 L44.3 123.0 M51.0 118.0 L44.0 118.0 M48.2 113.4 L44.3 113.0 M49.0 108.9 L45.0 108.0 M50.2 104.4 L46.3 103.2 M51.8 100.1 L48.1 98.5 M56.5 97.5 L50.4 94.0 M56.4 92.1 L53.2 89.8 M59.3 88.6 L56.3 85.9 M62.6 85.3 L59.9 82.3 M66.1 82.4 L63.8 79.2 M71.5 82.5 L68.0 76.4 M74.1 77.8 L72.5 74.1 M78.4 76.2 L77.2 72.3 M82.9 75.0 L82.0 71.0 M87.4 74.2 L87.0 70.3"/><path d="M92 118 L70.7 103.1 M92 118 L126.6 98.0"/><circle cx="92" cy="118" r="3" fill="#FFFFFF"/><path d="M34 112 L28 112 L28 124 L34 124 M28 115 L25 115 L25 121 L28 121"/><text x="92" y="97" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="9" letter-spacing="2.2" fill="#FFFFFF" stroke="none">BORING</text></svg></div><div style="position:absolute; left:-1px; top:-1px; opacity:0.45"><svg width="26" height="26" viewBox="0 0 200 200" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><circle cx="92" cy="118" r="58"/><path d="M141 55 L155 69 L141 83 L127 69 Z"/><path d="M148 62 C160 50 156 36 170 30"/><path d="M174 14 L174 21 M174 35 L174 42 M160 28 L167 28 M181 28 L188 28 M164 18 L169 23 M184 38 L179 33 M184 18 L179 23 M164 38 L169 33"/><circle cx="92" cy="118" r="50"/><path d="M92.0 77.0 L92.0 70.0 M96.6 74.2 L97.0 70.3 M101.1 75.0 L102.0 71.0 M105.6 76.2 L106.8 72.3 M109.9 77.8 L111.5 74.1 M112.5 82.5 L116.0 76.4 M117.9 82.4 L120.2 79.2 M121.4 85.3 L124.1 82.3 M124.7 88.6 L127.7 85.9 M127.6 92.1 L130.8 89.8 M127.5 97.5 L133.6 94.0 M132.2 100.1 L135.9 98.5 M133.8 104.4 L137.7 103.2 M135.0 108.9 L139.0 108.0 M135.8 113.4 L139.7 113.0 M133.0 118.0 L140.0 118.0 M135.8 122.6 L139.7 123.0 M135.0 127.1 L139.0 128.0 M133.8 131.6 L137.7 132.8 M132.2 135.9 L135.9 137.5 M127.5 138.5 L133.6 142.0 M127.6 143.9 L130.8 146.2 M124.7 147.4 L127.7 150.1 M121.4 150.7 L124.1 153.7 M117.9 153.6 L120.2 156.8 M112.5 153.5 L116.0 159.6 M109.9 158.2 L111.5 161.9 M105.6 159.8 L106.8 163.7 M101.1 161.0 L102.0 165.0 M96.6 161.8 L97.0 165.7 M92.0 159.0 L92.0 166.0 M87.4 161.8 L87.0 165.7 M82.9 161.0 L82.0 165.0 M78.4 159.8 L77.2 163.7 M74.1 158.2 L72.5 161.9 M71.5 153.5 L68.0 159.6 M66.1 153.6 L63.8 156.8 M62.6 150.7 L59.9 153.7 M59.3 147.4 L56.3 150.1 M56.4 143.9 L53.2 146.2 M56.5 138.5 L50.4 142.0 M51.8 135.9 L48.1 137.5 M50.2 131.6 L46.3 132.8 M49.0 127.1 L45.0 128.0 M48.2 122.6 L44.3 123.0 M51.0 118.0 L44.0 118.0 M48.2 113.4 L44.3 113.0 M49.0 108.9 L45.0 108.0 M50.2 104.4 L46.3 103.2 M51.8 100.1 L48.1 98.5 M56.5 97.5 L50.4 94.0 M56.4 92.1 L53.2 89.8 M59.3 88.6 L56.3 85.9 M62.6 85.3 L59.9 82.3 M66.1 82.4 L63.8 79.2 M71.5 82.5 L68.0 76.4 M74.1 77.8 L72.5 74.1 M78.4 76.2 L77.2 72.3 M82.9 75.0 L82.0 71.0 M87.4 74.2 L87.0 70.3"/><path d="M92 118 L70.7 103.1 M92 118 L126.6 98.0"/><circle cx="92" cy="118" r="3" fill="#FFFFFF"/><path d="M34 112 L28 112 L28 124 L34 124 M28 115 L25 115 L25 121 L28 121"/><text x="92" y="97" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="9" letter-spacing="2.2" fill="#FFFFFF" stroke="none">BORING</text></svg></div><div style="position:absolute; left:0; top:0"><svg width="24" height="24" viewBox="0 0 200 200" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><circle cx="92" cy="118" r="58"/><path d="M141 55 L155 69 L141 83 L127 69 Z"/><path d="M148 62 C160 50 156 36 170 30"/><path d="M174 14 L174 21 M174 35 L174 42 M160 28 L167 28 M181 28 L188 28 M164 18 L169 23 M184 38 L179 33 M184 18 L179 23 M164 38 L169 33"/><circle cx="92" cy="118" r="50"/><path d="M92.0 77.0 L92.0 70.0 M96.6 74.2 L97.0 70.3 M101.1 75.0 L102.0 71.0 M105.6 76.2 L106.8 72.3 M109.9 77.8 L111.5 74.1 M112.5 82.5 L116.0 76.4 M117.9 82.4 L120.2 79.2 M121.4 85.3 L124.1 82.3 M124.7 88.6 L127.7 85.9 M127.6 92.1 L130.8 89.8 M127.5 97.5 L133.6 94.0 M132.2 100.1 L135.9 98.5 M133.8 104.4 L137.7 103.2 M135.0 108.9 L139.0 108.0 M135.8 113.4 L139.7 113.0 M133.0 118.0 L140.0 118.0 M135.8 122.6 L139.7 123.0 M135.0 127.1 L139.0 128.0 M133.8 131.6 L137.7 132.8 M132.2 135.9 L135.9 137.5 M127.5 138.5 L133.6 142.0 M127.6 143.9 L130.8 146.2 M124.7 147.4 L127.7 150.1 M121.4 150.7 L124.1 153.7 M117.9 153.6 L120.2 156.8 M112.5 153.5 L116.0 159.6 M109.9 158.2 L111.5 161.9 M105.6 159.8 L106.8 163.7 M101.1 161.0 L102.0 165.0 M96.6 161.8 L97.0 165.7 M92.0 159.0 L92.0 166.0 M87.4 161.8 L87.0 165.7 M82.9 161.0 L82.0 165.0 M78.4 159.8 L77.2 163.7 M74.1 158.2 L72.5 161.9 M71.5 153.5 L68.0 159.6 M66.1 153.6 L63.8 156.8 M62.6 150.7 L59.9 153.7 M59.3 147.4 L56.3 150.1 M56.4 143.9 L53.2 146.2 M56.5 138.5 L50.4 142.0 M51.8 135.9 L48.1 137.5 M50.2 131.6 L46.3 132.8 M49.0 127.1 L45.0 128.0 M48.2 122.6 L44.3 123.0 M51.0 118.0 L44.0 118.0 M48.2 113.4 L44.3 113.0 M49.0 108.9 L45.0 108.0 M50.2 104.4 L46.3 103.2 M51.8 100.1 L48.1 98.5 M56.5 97.5 L50.4 94.0 M56.4 92.1 L53.2 89.8 M59.3 88.6 L56.3 85.9 M62.6 85.3 L59.9 82.3 M66.1 82.4 L63.8 79.2 M71.5 82.5 L68.0 76.4 M74.1 77.8 L72.5 74.1 M78.4 76.2 L77.2 72.3 M82.9 75.0 L82.0 71.0 M87.4 74.2 L87.0 70.3"/><path d="M92 118 L70.7 103.1 M92 118 L126.6 98.0"/><circle cx="92" cy="118" r="3" fill="#FFFFFF"/><path d="M34 112 L28 112 L28 124 L34 124 M28 115 L25 115 L25 121 L28 121"/><text x="92" y="97" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="9" letter-spacing="2.2" fill="#FFFFFF" stroke="none">BORING</text></svg></div></div></span><span>Déminage</span></span></td>
+<td>1 to 48</td>
+<td>4 to 8</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#f6e7c8"><svg class="nl-dernier-debout" viewBox="0 0 100 100" width="21.680672268907564" height="21.680672268907564" style="display:block;overflow:visible"><style>.nl-dernier-debout *{fill:none;stroke:#3a1d12;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-dernier-debout .f{fill:#e0782a}.nl-dernier-debout .n{stroke:none}.nl-dernier-debout .bg{fill:#f6e7c8}.nl-dernier-debout .w{stroke:#f6e7c8}.nl-dernier-debout [data-front]{stroke:#f6e7c8;stroke-width:3;paint-order:stroke}.nl-dernier-debout .t{fill:#3a1d12;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><circle cx="74" cy="26" r="11"/><path d="M8 88 H92"/><path class="f n" d="M43 88 V30 Q43 18 50 18 Q57 18 57 30 V88 Z M43 58 H33 Q26 58 26 51 V38 Q26 32 31 32 Q36 32 36 38 V49 H43 Z M57 64 H67 Q74 64 74 57 V46 Q74 40 69 40 Q64 40 64 46 V55 H57 Z"/><path d="M14 80 Q20 76 26 80 M78 82 Q84 78 90 82" style="stroke-width:3"/></svg></span><span>Dernier debout</span></span></td>
+<td>118 to 150</td>
+<td>2 to 6</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#a3262a"><svg class="nl-duel" viewBox="0 0 100 100" width="21.553884711779446" height="21.553884711779446" style="display:block;overflow:visible"><style>.nl-duel *{fill:none;stroke:#f6ecd9;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-duel .f{fill:#f6ecd9}.nl-duel .n{stroke:none}.nl-duel .bg{fill:#a3262a}.nl-duel .w{stroke:#a3262a}.nl-duel [data-front]{stroke:#a3262a;stroke-width:3;paint-order:stroke}.nl-duel .t{fill:#f6ecd9;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><path class="f" d="M8 12 H92 V24 Q84 31 75 24 Q67 31 58 24 Q50 31 42 24 Q33 31 25 24 Q16 31 8 24 Z"/><path class="f" d="M8 24 H26 C24 44 30 62 20 76 L24 88 H8 Z"/><path class="f" d="M92 24 H74 C76 44 70 62 80 76 L76 88 H92 Z"/><path d="M8 88 H92"/><polygon class="f n" points="50,44 54,55 66,55 56,62 60,74 50,67 40,74 44,62 34,55 46,55"/></svg></span><span>Duel</span></span></td>
+<td>115 to 150</td>
+<td>2</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#0A0F0A"><svg width="22" height="22" viewBox="0 0 56 56" shape-rendering="crispEdges" aria-hidden="true" style="display:block; filter: drop-shadow(1px 1px 0 #0E5E25)"><g fill="#3CFF6B"><rect x="30" y="13" width="1" height="1"/><rect x="32" y="13" width="1" height="1"/><rect x="34" y="13" width="1" height="1"/><rect x="36" y="13" width="1" height="1"/><rect x="38" y="13" width="1" height="1"/><rect x="30" y="15" width="1" height="1"/><rect x="38" y="15" width="1" height="1"/><rect x="30" y="17" width="1" height="1"/><rect x="38" y="17" width="1" height="1"/><rect x="30" y="19" width="1" height="1"/><rect x="38" y="19" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="16" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="26" y="21" width="1" height="1"/><rect x="27" y="21" width="1" height="1"/><rect x="28" y="21" width="1" height="1"/><rect x="30" y="21" width="1" height="1"/><rect x="38" y="21" width="1" height="1"/><rect x="39" y="21" width="1" height="1"/><rect x="40" y="21" width="1" height="1"/><rect x="41" y="21" width="1" height="1"/><rect x="42" y="21" width="1" height="1"/><rect x="43" y="21" width="1" height="1"/><rect x="44" y="21" width="1" height="1"/><rect x="45" y="21" width="1" height="1"/><rect x="46" y="21" width="1" height="1"/><rect x="47" y="21" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="28" y="22" width="1" height="1"/><rect x="30" y="22" width="1" height="1"/><rect x="32" y="22" width="1" height="1"/><rect x="34" y="22" width="1" height="1"/><rect x="36" y="22" width="1" height="1"/><rect x="38" y="22" width="1" height="1"/><rect x="39" y="22" width="1" height="1"/><rect x="47" y="22" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="28" y="23" width="1" height="1"/><rect x="39" y="23" width="1" height="1"/><rect x="41" y="23" width="1" height="1"/><rect x="47" y="23" width="1" height="1"/><rect x="11" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="20" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="28" y="24" width="1" height="1"/><rect x="30" y="24" width="1" height="1"/><rect x="32" y="24" width="1" height="1"/><rect x="34" y="24" width="1" height="1"/><rect x="36" y="24" width="1" height="1"/><rect x="38" y="24" width="1" height="1"/><rect x="39" y="24" width="1" height="1"/><rect x="42" y="24" width="1" height="1"/><rect x="47" y="24" width="1" height="1"/><rect x="11" y="25" width="1" height="1"/><rect x="14" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="20" y="25" width="1" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="28" y="25" width="1" height="1"/><rect x="39" y="25" width="1" height="1"/><rect x="43" y="25" width="1" height="1"/><rect x="47" y="25" width="1" height="1"/><rect x="11" y="26" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/><rect x="20" y="26" width="1" height="1"/><rect x="24" y="26" width="1" height="1"/><rect x="28" y="26" width="1" height="1"/><rect x="30" y="26" width="1" height="1"/><rect x="38" y="26" width="1" height="1"/><rect x="39" y="26" width="1" height="1"/><rect x="43" y="26" width="1" height="1"/><rect x="47" y="26" width="1" height="1"/><rect x="11" y="27" width="1" height="1"/><rect x="15" y="27" width="1" height="1"/><rect x="18" y="27" width="1" height="1"/><rect x="20" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="28" y="27" width="1" height="1"/><rect x="39" y="27" width="1" height="1"/><rect x="44" y="27" width="1" height="1"/><rect x="47" y="27" width="1" height="1"/><rect x="11" y="28" width="1" height="1"/><rect x="16" y="28" width="1" height="1"/><rect x="18" y="28" width="1" height="1"/><rect x="20" y="28" width="1" height="1"/><rect x="26" y="28" width="1" height="1"/><rect x="28" y="28" width="1" height="1"/><rect x="30" y="28" width="1" height="1"/><rect x="38" y="28" width="1" height="1"/><rect x="39" y="28" width="1" height="1"/><rect x="45" y="28" width="1" height="1"/><rect x="47" y="28" width="1" height="1"/><rect x="11" y="29" width="1" height="1"/><rect x="18" y="29" width="1" height="1"/><rect x="20" y="29" width="1" height="1"/><rect x="28" y="29" width="1" height="1"/><rect x="39" y="29" width="1" height="1"/><rect x="47" y="29" width="1" height="1"/><rect x="11" y="30" width="1" height="1"/><rect x="12" y="30" width="1" height="1"/><rect x="13" y="30" width="1" height="1"/><rect x="14" y="30" width="1" height="1"/><rect x="15" y="30" width="1" height="1"/><rect x="16" y="30" width="1" height="1"/><rect x="17" y="30" width="1" height="1"/><rect x="18" y="30" width="1" height="1"/><rect x="20" y="30" width="1" height="1"/><rect x="21" y="30" width="1" height="1"/><rect x="22" y="30" width="1" height="1"/><rect x="23" y="30" width="1" height="1"/><rect x="24" y="30" width="1" height="1"/><rect x="25" y="30" width="1" height="1"/><rect x="26" y="30" width="1" height="1"/><rect x="27" y="30" width="1" height="1"/><rect x="28" y="30" width="1" height="1"/><rect x="30" y="30" width="1" height="1"/><rect x="38" y="30" width="1" height="1"/><rect x="39" y="30" width="1" height="1"/><rect x="40" y="30" width="1" height="1"/><rect x="41" y="30" width="1" height="1"/><rect x="42" y="30" width="1" height="1"/><rect x="43" y="30" width="1" height="1"/><rect x="44" y="30" width="1" height="1"/><rect x="45" y="30" width="1" height="1"/><rect x="46" y="30" width="1" height="1"/><rect x="47" y="30" width="1" height="1"/><rect x="11" y="31" width="1" height="1"/><rect x="12" y="31" width="1" height="1"/><rect x="13" y="31" width="1" height="1"/><rect x="14" y="31" width="1" height="1"/><rect x="15" y="31" width="1" height="1"/><rect x="16" y="31" width="1" height="1"/><rect x="17" y="31" width="1" height="1"/><rect x="18" y="31" width="1" height="1"/><rect x="20" y="31" width="1" height="1"/><rect x="21" y="31" width="1" height="1"/><rect x="22" y="31" width="1" height="1"/><rect x="23" y="31" width="1" height="1"/><rect x="24" y="31" width="1" height="1"/><rect x="25" y="31" width="1" height="1"/><rect x="26" y="31" width="1" height="1"/><rect x="27" y="31" width="1" height="1"/><rect x="28" y="31" width="1" height="1"/><rect x="39" y="31" width="1" height="1"/><rect x="40" y="31" width="1" height="1"/><rect x="41" y="31" width="1" height="1"/><rect x="42" y="31" width="1" height="1"/><rect x="43" y="31" width="1" height="1"/><rect x="44" y="31" width="1" height="1"/><rect x="45" y="31" width="1" height="1"/><rect x="46" y="31" width="1" height="1"/><rect x="47" y="31" width="1" height="1"/><rect x="11" y="32" width="1" height="1"/><rect x="18" y="32" width="1" height="1"/><rect x="20" y="32" width="1" height="1"/><rect x="28" y="32" width="1" height="1"/><rect x="30" y="32" width="1" height="1"/><rect x="38" y="32" width="1" height="1"/><rect x="39" y="32" width="1" height="1"/><rect x="47" y="32" width="1" height="1"/><rect x="11" y="33" width="1" height="1"/><rect x="18" y="33" width="1" height="1"/><rect x="20" y="33" width="1" height="1"/><rect x="28" y="33" width="1" height="1"/><rect x="30" y="33" width="1" height="1"/><rect x="32" y="33" width="1" height="1"/><rect x="34" y="33" width="1" height="1"/><rect x="36" y="33" width="1" height="1"/><rect x="38" y="33" width="1" height="1"/><rect x="39" y="33" width="1" height="1"/><rect x="47" y="33" width="1" height="1"/><rect x="11" y="34" width="1" height="1"/><rect x="12" y="34" width="1" height="1"/><rect x="18" y="34" width="1" height="1"/><rect x="20" y="34" width="1" height="1"/><rect x="22" y="34" width="1" height="1"/><rect x="28" y="34" width="1" height="1"/><rect x="30" y="34" width="1" height="1"/><rect x="32" y="34" width="1" height="1"/><rect x="34" y="34" width="1" height="1"/><rect x="36" y="34" width="1" height="1"/><rect x="38" y="34" width="1" height="1"/><rect x="39" y="34" width="1" height="1"/><rect x="41" y="34" width="1" height="1"/><rect x="47" y="34" width="1" height="1"/><rect x="11" y="35" width="1" height="1"/><rect x="13" y="35" width="1" height="1"/><rect x="18" y="35" width="1" height="1"/><rect x="20" y="35" width="1" height="1"/><rect x="23" y="35" width="1" height="1"/><rect x="28" y="35" width="1" height="1"/><rect x="39" y="35" width="1" height="1"/><rect x="42" y="35" width="1" height="1"/><rect x="47" y="35" width="1" height="1"/><rect x="11" y="36" width="1" height="1"/><rect x="14" y="36" width="1" height="1"/><rect x="18" y="36" width="1" height="1"/><rect x="20" y="36" width="1" height="1"/><rect x="24" y="36" width="1" height="1"/><rect x="28" y="36" width="1" height="1"/><rect x="30" y="36" width="1" height="1"/><rect x="38" y="36" width="1" height="1"/><rect x="39" y="36" width="1" height="1"/><rect x="43" y="36" width="1" height="1"/><rect x="47" y="36" width="1" height="1"/><rect x="11" y="37" width="1" height="1"/><rect x="14" y="37" width="1" height="1"/><rect x="18" y="37" width="1" height="1"/><rect x="20" y="37" width="1" height="1"/><rect x="24" y="37" width="1" height="1"/><rect x="28" y="37" width="1" height="1"/><rect x="39" y="37" width="1" height="1"/><rect x="43" y="37" width="1" height="1"/><rect x="47" y="37" width="1" height="1"/><rect x="11" y="38" width="1" height="1"/><rect x="15" y="38" width="1" height="1"/><rect x="18" y="38" width="1" height="1"/><rect x="20" y="38" width="1" height="1"/><rect x="25" y="38" width="1" height="1"/><rect x="28" y="38" width="1" height="1"/><rect x="30" y="38" width="1" height="1"/><rect x="38" y="38" width="1" height="1"/><rect x="39" y="38" width="1" height="1"/><rect x="44" y="38" width="1" height="1"/><rect x="47" y="38" width="1" height="1"/><rect x="11" y="39" width="1" height="1"/><rect x="16" y="39" width="1" height="1"/><rect x="18" y="39" width="1" height="1"/><rect x="20" y="39" width="1" height="1"/><rect x="26" y="39" width="1" height="1"/><rect x="28" y="39" width="1" height="1"/><rect x="39" y="39" width="1" height="1"/><rect x="45" y="39" width="1" height="1"/><rect x="47" y="39" width="1" height="1"/><rect x="11" y="40" width="1" height="1"/><rect x="18" y="40" width="1" height="1"/><rect x="20" y="40" width="1" height="1"/><rect x="28" y="40" width="1" height="1"/><rect x="30" y="40" width="1" height="1"/><rect x="38" y="40" width="1" height="1"/><rect x="39" y="40" width="1" height="1"/><rect x="47" y="40" width="1" height="1"/><rect x="11" y="41" width="1" height="1"/><rect x="12" y="41" width="1" height="1"/><rect x="13" y="41" width="1" height="1"/><rect x="14" y="41" width="1" height="1"/><rect x="15" y="41" width="1" height="1"/><rect x="16" y="41" width="1" height="1"/><rect x="17" y="41" width="1" height="1"/><rect x="18" y="41" width="1" height="1"/><rect x="20" y="41" width="1" height="1"/><rect x="21" y="41" width="1" height="1"/><rect x="22" y="41" width="1" height="1"/><rect x="23" y="41" width="1" height="1"/><rect x="24" y="41" width="1" height="1"/><rect x="25" y="41" width="1" height="1"/><rect x="26" y="41" width="1" height="1"/><rect x="27" y="41" width="1" height="1"/><rect x="28" y="41" width="1" height="1"/><rect x="39" y="41" width="1" height="1"/><rect x="40" y="41" width="1" height="1"/><rect x="41" y="41" width="1" height="1"/><rect x="42" y="41" width="1" height="1"/><rect x="43" y="41" width="1" height="1"/><rect x="44" y="41" width="1" height="1"/><rect x="45" y="41" width="1" height="1"/><rect x="46" y="41" width="1" height="1"/><rect x="47" y="41" width="1" height="1"/><rect x="11" y="42" width="1" height="1"/><rect x="12" y="42" width="1" height="1"/><rect x="13" y="42" width="1" height="1"/><rect x="14" y="42" width="1" height="1"/><rect x="15" y="42" width="1" height="1"/><rect x="16" y="42" width="1" height="1"/><rect x="17" y="42" width="1" height="1"/><rect x="18" y="42" width="1" height="1"/><rect x="20" y="42" width="1" height="1"/><rect x="21" y="42" width="1" height="1"/><rect x="22" y="42" width="1" height="1"/><rect x="23" y="42" width="1" height="1"/><rect x="24" y="42" width="1" height="1"/><rect x="25" y="42" width="1" height="1"/><rect x="26" y="42" width="1" height="1"/><rect x="27" y="42" width="1" height="1"/><rect x="28" y="42" width="1" height="1"/><rect x="30" y="42" width="1" height="1"/><rect x="38" y="42" width="1" height="1"/><rect x="39" y="42" width="1" height="1"/><rect x="40" y="42" width="1" height="1"/><rect x="41" y="42" width="1" height="1"/><rect x="42" y="42" width="1" height="1"/><rect x="43" y="42" width="1" height="1"/><rect x="44" y="42" width="1" height="1"/><rect x="45" y="42" width="1" height="1"/><rect x="46" y="42" width="1" height="1"/><rect x="47" y="42" width="1" height="1"/><rect x="11" y="43" width="1" height="1"/><rect x="18" y="43" width="1" height="1"/><rect x="20" y="43" width="1" height="1"/><rect x="28" y="43" width="1" height="1"/><rect x="39" y="43" width="1" height="1"/><rect x="47" y="43" width="1" height="1"/><rect x="11" y="44" width="1" height="1"/><rect x="12" y="44" width="1" height="1"/><rect x="18" y="44" width="1" height="1"/><rect x="20" y="44" width="1" height="1"/><rect x="22" y="44" width="1" height="1"/><rect x="28" y="44" width="1" height="1"/><rect x="30" y="44" width="1" height="1"/><rect x="32" y="44" width="1" height="1"/><rect x="34" y="44" width="1" height="1"/><rect x="36" y="44" width="1" height="1"/><rect x="38" y="44" width="1" height="1"/><rect x="39" y="44" width="1" height="1"/><rect x="41" y="44" width="1" height="1"/><rect x="47" y="44" width="1" height="1"/><rect x="11" y="45" width="1" height="1"/><rect x="13" y="45" width="1" height="1"/><rect x="18" y="45" width="1" height="1"/><rect x="20" y="45" width="1" height="1"/><rect x="23" y="45" width="1" height="1"/><rect x="28" y="45" width="1" height="1"/><rect x="39" y="45" width="1" height="1"/><rect x="42" y="45" width="1" height="1"/><rect x="47" y="45" width="1" height="1"/><rect x="11" y="46" width="1" height="1"/><rect x="14" y="46" width="1" height="1"/><rect x="18" y="46" width="1" height="1"/><rect x="20" y="46" width="1" height="1"/><rect x="24" y="46" width="1" height="1"/><rect x="28" y="46" width="1" height="1"/><rect x="39" y="46" width="1" height="1"/><rect x="43" y="46" width="1" height="1"/><rect x="47" y="46" width="1" height="1"/><rect x="11" y="47" width="1" height="1"/><rect x="14" y="47" width="1" height="1"/><rect x="18" y="47" width="1" height="1"/><rect x="20" y="47" width="1" height="1"/><rect x="24" y="47" width="1" height="1"/><rect x="28" y="47" width="1" height="1"/><rect x="39" y="47" width="1" height="1"/><rect x="43" y="47" width="1" height="1"/><rect x="47" y="47" width="1" height="1"/><rect x="11" y="48" width="1" height="1"/><rect x="15" y="48" width="1" height="1"/><rect x="18" y="48" width="1" height="1"/><rect x="20" y="48" width="1" height="1"/><rect x="25" y="48" width="1" height="1"/><rect x="28" y="48" width="1" height="1"/><rect x="39" y="48" width="1" height="1"/><rect x="44" y="48" width="1" height="1"/><rect x="47" y="48" width="1" height="1"/><rect x="11" y="49" width="1" height="1"/><rect x="16" y="49" width="1" height="1"/><rect x="18" y="49" width="1" height="1"/><rect x="20" y="49" width="1" height="1"/><rect x="26" y="49" width="1" height="1"/><rect x="28" y="49" width="1" height="1"/><rect x="39" y="49" width="1" height="1"/><rect x="45" y="49" width="1" height="1"/><rect x="47" y="49" width="1" height="1"/><rect x="11" y="50" width="1" height="1"/><rect x="18" y="50" width="1" height="1"/><rect x="20" y="50" width="1" height="1"/><rect x="28" y="50" width="1" height="1"/><rect x="39" y="50" width="1" height="1"/><rect x="47" y="50" width="1" height="1"/><rect x="11" y="51" width="1" height="1"/><rect x="18" y="51" width="1" height="1"/><rect x="20" y="51" width="1" height="1"/><rect x="28" y="51" width="1" height="1"/><rect x="39" y="51" width="1" height="1"/><rect x="47" y="51" width="1" height="1"/><rect x="11" y="52" width="1" height="1"/><rect x="12" y="52" width="1" height="1"/><rect x="13" y="52" width="1" height="1"/><rect x="14" y="52" width="1" height="1"/><rect x="15" y="52" width="1" height="1"/><rect x="16" y="52" width="1" height="1"/><rect x="17" y="52" width="1" height="1"/><rect x="18" y="52" width="1" height="1"/><rect x="20" y="52" width="1" height="1"/><rect x="21" y="52" width="1" height="1"/><rect x="22" y="52" width="1" height="1"/><rect x="23" y="52" width="1" height="1"/><rect x="24" y="52" width="1" height="1"/><rect x="25" y="52" width="1" height="1"/><rect x="26" y="52" width="1" height="1"/><rect x="27" y="52" width="1" height="1"/><rect x="28" y="52" width="1" height="1"/><rect x="39" y="52" width="1" height="1"/><rect x="40" y="52" width="1" height="1"/><rect x="41" y="52" width="1" height="1"/><rect x="42" y="52" width="1" height="1"/><rect x="43" y="52" width="1" height="1"/><rect x="44" y="52" width="1" height="1"/><rect x="45" y="52" width="1" height="1"/><rect x="46" y="52" width="1" height="1"/><rect x="47" y="52" width="1" height="1"/></g></svg></span><span>Golf</span></span></td>
+<td>1 to 150</td>
+<td>2 to 8</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#F2D34B"><svg width="28" height="28" viewBox="0 0 200 200" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><defs><mask id="lastm5" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="white"/><rect x="88" y="38" width="86" height="120" rx="14" transform="rotate(10 131 98)" fill="black"/></mask></defs><g mask="url(#lastm5)" stroke-dasharray="10 9"><rect x="28" y="56" width="58" height="84" rx="8" transform="rotate(-24 57 98)"/><rect x="58" y="40" width="58" height="84" rx="8" transform="rotate(-8 87 82)"/></g><rect x="96" y="46" width="70" height="104" rx="8" transform="rotate(10 131 98)"/><g transform="rotate(10 131 98)" stroke-width="9" stroke-linecap="square"><path d="M117 74 L145 74 M131 74 L131 122 M117 122 L145 122"/></g></svg></span><span>Last</span></span></td>
+<td>1 to 117</td>
+<td>2 to 10</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#111111"><svg viewBox="0 0 100 100" width="30" height="30" style="display:block"><text x="50" y="71" text-anchor="middle" font-family="Arial Black, Archivo Black, sans-serif" font-weight="900" font-size="60" fill="#fff">M</text></svg></span><span>Middle</span></span></td>
+<td>1 to 150</td>
+<td>3 to 8</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#6D4AA8"><div style="width:25px; height:25px; border-radius:50%; background:#111111; display:flex; align-items:center; justify-content:center"><svg width="20" height="20" viewBox="0 0 200 200" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><path d="M44 40 Q30 150 100 166 Q170 150 156 40"/><path d="M64 40 Q54 136 100 148 Q146 136 136 40"/><path d="M44 40 L64 40 M136 40 L156 40"/><circle cx="50" cy="60" r="2.6"/><circle cx="48" cy="84" r="2.6"/><circle cx="52" cy="108" r="2.6"/><circle cx="64" cy="132" r="2.6"/><circle cx="136" cy="132" r="2.6"/><circle cx="148" cy="108" r="2.6"/><circle cx="152" cy="84" r="2.6"/><circle cx="150" cy="60" r="2.6"/><path d="M100 86 Q104 110 114 124" stroke-width="4"/><path d="M0 0 C -14 -6 -16 -24 -6 -26 C -2 -27 0 -22 0 -19 C 0 -22 2 -27 6 -26 C 16 -24 14 -6 0 0 Z" transform="translate(100 86) rotate(45) scale(1.0)" stroke-width="4"/><path d="M0 0 C -14 -6 -16 -24 -6 -26 C -2 -27 0 -22 0 -19 C 0 -22 2 -27 6 -26 C 16 -24 14 -6 0 0 Z" transform="translate(100 86) rotate(135) scale(1.0)" stroke-width="4"/><path d="M0 0 C -14 -6 -16 -24 -6 -26 C -2 -27 0 -22 0 -19 C 0 -22 2 -27 6 -26 C 16 -24 14 -6 0 0 Z" transform="translate(100 86) rotate(225) scale(1.0)" stroke-width="4"/><path d="M0 0 C -14 -6 -16 -24 -6 -26 C -2 -27 0 -22 0 -19 C 0 -22 2 -27 6 -26 C 16 -24 14 -6 0 0 Z" transform="translate(100 86) rotate(315) scale(1.0)" stroke-width="4"/><path d="M30 156 L30 164 M26 160 L34 160"/><path d="M172 162 L172 170 M168 166 L176 166"/></svg></div></span><span>Odds</span></span></td>
+<td>1 to 96</td>
+<td>3 to 10</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#D9C3A0"><svg width="25" height="25" viewBox="0 0 200 200" fill="none" stroke="#2A1B10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><path d="M30 140 L30 124 Q34 112 52 110 L72 92 Q80 86 96 86 L124 86 Q134 86 142 96 L156 110 Q172 112 174 124 L174 140 L160 140 A18 18 0 0 0 124 140 L80 140 A18 18 0 0 0 44 140 Z"/><path d="M78 108 L88 94 L108 94 L108 108 Z M114 108 L114 94 L126 94 Q132 94 138 104 L140 108 Z"/><circle cx="62" cy="142" r="14"/><circle cx="62" cy="142" r="5"/><circle cx="142" cy="142" r="14"/><circle cx="142" cy="142" r="5"/><circle cx="168" cy="120" r="3"/><path d="M8 112 L22 112 M4 124 L20 124 M10 136 L22 136 M20 160 L180 160"/></svg></span><span>Plein Gaz</span></span></td>
+<td>1 to 114</td>
+<td>2 to 4</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#2e3a35"><svg class="nl-silence" viewBox="0 0 100 100" width="31.386861313868614" height="31.386861313868614" style="display:block;overflow:visible"><style>.nl-silence *{fill:none;stroke:#f3f0e6;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-silence .f{fill:#f3f0e6}.nl-silence .n{stroke:none}.nl-silence .bg{fill:#2e3a35}.nl-silence .w{stroke:#2e3a35}.nl-silence [data-front]{stroke:#2e3a35;stroke-width:3;paint-order:stroke}.nl-silence .t{fill:#f3f0e6;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><path class="f" d="M14 38 H30 L52 20 V80 L30 62 H14 Z"/><path d="M64 38 L86 62 M86 38 L64 62" style="stroke-width:6"/></svg></span><span>Silence</span></span></td>
+<td>49 to 150</td>
+<td>2 to 4</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#ffd23f"><svg class="nl-surenchere" viewBox="0 0 100 100" width="25.294117647058822" height="25.294117647058822" style="display:block;overflow:visible"><style>.nl-surenchere *{fill:none;stroke:#141414;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-surenchere .f{fill:#e8412c}.nl-surenchere .n{stroke:none}.nl-surenchere .bg{fill:#ffd23f}.nl-surenchere .w{stroke:#ffd23f}.nl-surenchere [data-front]{stroke:#ffd23f;stroke-width:3;paint-order:stroke}.nl-surenchere .t{fill:#141414;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><path class="f n" d="M22 76 V84 Q50 96 78 84 V76 Z"/><ellipse cx="50" cy="76" rx="28" ry="8" class="bg"/><ellipse cx="50" cy="76" rx="15" ry="4" style="stroke-width:2.5"/><g transform="rotate(-24 44 46)"><path d="M47 46 L90 46" style="stroke-width:8"/><rect x="33" y="26" width="22" height="40" rx="5" class="f"/><path d="M33 34 H55 M33 58 H55" class="w" style="stroke-width:3"/></g><path d="M14 66 L22 70 M18 56 L25 62 M78 62 L86 58 M74 54 L80 48" style="stroke-width:3.5"/></svg></span><span>Surenchère</span></span></td>
+<td>97 to 150</td>
+<td>2 to 6</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#241A3D"><svg width="41" height="41" viewBox="0 0 200 200" fill="none" stroke="#EADBB8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><path d="M136.5 128.9 L136.1 129.6 L135.6 130.4 L135.2 131.1 L134.8 131.9 L134.3 132.6 L133.8 133.4 L133.4 134.1 L132.9 134.8 L132.4 135.5 L131.8 136.2 L131.3 136.9 L130.8 137.6 L130.2 138.3 L129.6 138.9 L129.0 139.6 L128.5 140.2 L127.8 140.9 L127.2 141.5 L126.6 142.1 L126.0 142.7 L125.3 143.3 L124.7 143.8 L124.0 144.4 L123.3 145.0 L122.6 145.5 L122.0 146.0 L121.3 146.6 L120.5 147.1 L119.8 147.5 L119.1 148.0 L118.4 148.5 L117.6 148.9 L116.9 149.4 L116.1 149.8 L115.3 150.2 L114.5 150.6 L113.8 151.0 L113.0 151.4 L112.2 151.7 L111.4 152.1 L110.6 152.4 L109.8 152.7 L108.9 153.0 L108.1 153.3 L107.3 153.6 L106.5 153.9 L105.6 154.1 L104.8 154.3 L103.9 154.6 L103.1 154.8 L102.2 154.9 L101.4 155.1 L100.5 155.3 L99.7 155.4 L98.8 155.5 L97.9 155.6 L97.1 155.7 L96.2 155.8 L95.3 155.9 L94.4 155.9 L93.6 156.0 L92.7 156.0 L91.8 156.0 L91.0 156.0 L90.1 156.0 L89.2 155.9 L88.3 155.9 L87.5 155.8 L86.6 155.7 L85.7 155.6 L84.9 155.5 L84.0 155.4 L83.2 155.2 L82.3 155.0 L81.4 154.9 L80.6 154.7 L79.7 154.5 L78.9 154.3 L78.1 154.0 L77.2 153.8 L76.4 153.5 L75.6 153.2 L74.7 152.9 L73.9 152.6 L73.1 152.3 L72.3 152.0 L71.5 151.6 L70.7 151.2 L69.9 150.9 L69.1 150.5 L68.4 150.1 L67.6 149.6 L66.9 149.2 L66.1 148.8 L65.4 148.3 L64.6 147.8 L63.9 147.4 L63.2 146.9 L62.5 146.4 L61.8 145.8 L61.1 145.3 L60.4 144.8 L59.7 144.2 L59.1 143.6 L58.4 143.0 L57.8 142.5 L57.1 141.8 L56.5 141.2 L55.9 140.6 L55.3 140.0 L54.7 139.3 L54.2 138.7 L53.6 138.0 L53.0 137.3 L52.5 136.6 L52.0 136.0 L51.4 135.3 L50.9 134.5 L50.5 133.8 L50.0 133.1 L49.5 132.4 L49.1 131.6 L48.6 130.9 L48.2 130.1 L47.8 129.3 L47.4 128.5 L47.0 127.8 L46.6 127.0 L46.3 126.2 L45.9 125.4 L45.6 124.6 L45.3 123.8 L45.0 122.9 L44.7 122.1 L44.4 121.3 L44.1 120.5 L43.9 119.6 L43.7 118.8 L43.4 117.9 L43.2 117.1 L43.1 116.2 L42.9 115.4 L42.7 114.5 L42.6 113.7 L42.5 112.8 L42.4 111.9 L42.3 111.1 L42.2 110.2 L42.1 109.3 L42.1 108.4 L42.0 107.6 L42.0 106.7 L42.0 105.8 L42.0 105.0 L42.0 104.1 L42.1 103.2 L42.1 102.3 L42.2 101.5 L42.3 100.6 L42.4 99.7 L42.5 98.9 L42.6 98.0 L42.8 97.2 L43.0 96.3 L43.1 95.4 L43.3 94.6 L43.5 93.7 L43.7 92.9 L44.0 92.1 L44.2 91.2 L44.5 90.4 L44.8 89.6 L45.1 88.7 L45.4 87.9 L45.7 87.1 L46.0 86.3 L46.4 85.5 L46.8 84.7 L47.1 83.9 L47.5 83.1 L47.9 82.4 L48.4 81.6 L48.8 80.9 L49.2 80.1 L49.7 79.4 L50.2 78.6 L50.6 77.9 L51.1 77.2 L51.6 76.5 L52.2 75.8 L52.7 75.1 L53.2 74.4 L53.8 73.7 L54.4 73.1 L55.0 72.4 L55.5 71.8 L56.2 71.1 L56.8 70.5 L57.4 69.9 L58.0 69.3 L58.7 68.7 L59.3 68.2 L60.0 67.6 L60.7 67.0 L61.4 66.5 L62.0 66.0 L62.7 65.4 L63.5 64.9 L64.2 64.5 L64.9 64.0 L65.6 63.5 L66.4 63.1 L67.1 62.6 L67.9 62.2 L68.7 61.8 L69.5 61.4 L70.2 61.0 L71.0 60.6 L71.8 60.3 L72.6 59.9 L73.4 59.6 L74.2 59.3 L75.1 59.0 L75.9 58.7 L76.7 58.4 L77.5 58.1"/><circle cx="104" cy="96" r="46"/><path d="M74 96 Q104 66 134 96 Q104 126 74 96 Z" fill="none"/><circle cx="104" cy="96" r="11"/><circle cx="104" cy="96" r="4.4" fill="#EADBB8"/><path d="M85.2 85.1 L81.7 78.0 M93.6 81.2 L91.6 71.7 M104.0 79.8 L104.0 69.5 M114.4 81.2 L116.4 71.7 M122.8 85.1 L126.3 78.0"/></svg></span><span>Tarot</span></span></td>
+<td>1 to 78</td>
+<td>3 to 5</td>
+</tr>
+<tr>
+<td><span class="tg"><span class="tmedal" style="width:30px;height:30px;background:#0B0B12"><svg width="19" height="19" viewBox="0 0 200 200" fill="none" stroke="#FFE8F6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; filter: drop-shadow(0 0 2px #FF3EA5) drop-shadow(0 0 6px #FF3EA5)"><g color="#FFE8F6"><path d="M100 12 Q146 16 162 74 Q172 118 158 150 L186 192 L14 192 L42 150 Q28 118 38 74 Q54 16 100 12 Z" fill="currentColor"/><path d="M100 46 Q140 48 144 98 Q142 148 100 160 Q58 148 56 98 Q60 48 100 46 Z" fill="#0B0B12" stroke="#0B0B12"/><g transform="translate(81 89) scale(1.0) translate(-81 -89)"><path d="M68 94 Q81 80 94 94 Q81 88 68 94 Z" fill="currentColor"/></g><g transform="translate(200 0) scale(-1 1)"><g transform="translate(81 89) scale(1.0) translate(-81 -89)"><path d="M68 94 Q81 80 94 94 Q81 88 68 94 Z" fill="currentColor"/></g></g></g></svg></span><span>Tueur en série</span></span></td>
+<td>1 to 46</td>
+<td>6 to 24 + 1 game master</td>
+</tr>
+</tbody>
+</table></div></details>
+  
+  <p class="label">Choose your game</p>
+<details class="drawer" id="golf" name="jeux" style="--game:#0A0F0A">
+  <summary>
+    <span class="num">01</span>
+    <span class="medal"><svg width="40" height="40" viewBox="0 0 56 56" shape-rendering="crispEdges" aria-hidden="true" style="display:block; filter: drop-shadow(1px 1px 0 #0E5E25)"><g fill="#3CFF6B"><rect x="30" y="13" width="1" height="1"/><rect x="32" y="13" width="1" height="1"/><rect x="34" y="13" width="1" height="1"/><rect x="36" y="13" width="1" height="1"/><rect x="38" y="13" width="1" height="1"/><rect x="30" y="15" width="1" height="1"/><rect x="38" y="15" width="1" height="1"/><rect x="30" y="17" width="1" height="1"/><rect x="38" y="17" width="1" height="1"/><rect x="30" y="19" width="1" height="1"/><rect x="38" y="19" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="16" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="26" y="21" width="1" height="1"/><rect x="27" y="21" width="1" height="1"/><rect x="28" y="21" width="1" height="1"/><rect x="30" y="21" width="1" height="1"/><rect x="38" y="21" width="1" height="1"/><rect x="39" y="21" width="1" height="1"/><rect x="40" y="21" width="1" height="1"/><rect x="41" y="21" width="1" height="1"/><rect x="42" y="21" width="1" height="1"/><rect x="43" y="21" width="1" height="1"/><rect x="44" y="21" width="1" height="1"/><rect x="45" y="21" width="1" height="1"/><rect x="46" y="21" width="1" height="1"/><rect x="47" y="21" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="28" y="22" width="1" height="1"/><rect x="30" y="22" width="1" height="1"/><rect x="32" y="22" width="1" height="1"/><rect x="34" y="22" width="1" height="1"/><rect x="36" y="22" width="1" height="1"/><rect x="38" y="22" width="1" height="1"/><rect x="39" y="22" width="1" height="1"/><rect x="47" y="22" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="28" y="23" width="1" height="1"/><rect x="39" y="23" width="1" height="1"/><rect x="41" y="23" width="1" height="1"/><rect x="47" y="23" width="1" height="1"/><rect x="11" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="20" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="28" y="24" width="1" height="1"/><rect x="30" y="24" width="1" height="1"/><rect x="32" y="24" width="1" height="1"/><rect x="34" y="24" width="1" height="1"/><rect x="36" y="24" width="1" height="1"/><rect x="38" y="24" width="1" height="1"/><rect x="39" y="24" width="1" height="1"/><rect x="42" y="24" width="1" height="1"/><rect x="47" y="24" width="1" height="1"/><rect x="11" y="25" width="1" height="1"/><rect x="14" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="20" y="25" width="1" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="28" y="25" width="1" height="1"/><rect x="39" y="25" width="1" height="1"/><rect x="43" y="25" width="1" height="1"/><rect x="47" y="25" width="1" height="1"/><rect x="11" y="26" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/><rect x="20" y="26" width="1" height="1"/><rect x="24" y="26" width="1" height="1"/><rect x="28" y="26" width="1" height="1"/><rect x="30" y="26" width="1" height="1"/><rect x="38" y="26" width="1" height="1"/><rect x="39" y="26" width="1" height="1"/><rect x="43" y="26" width="1" height="1"/><rect x="47" y="26" width="1" height="1"/><rect x="11" y="27" width="1" height="1"/><rect x="15" y="27" width="1" height="1"/><rect x="18" y="27" width="1" height="1"/><rect x="20" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="28" y="27" width="1" height="1"/><rect x="39" y="27" width="1" height="1"/><rect x="44" y="27" width="1" height="1"/><rect x="47" y="27" width="1" height="1"/><rect x="11" y="28" width="1" height="1"/><rect x="16" y="28" width="1" height="1"/><rect x="18" y="28" width="1" height="1"/><rect x="20" y="28" width="1" height="1"/><rect x="26" y="28" width="1" height="1"/><rect x="28" y="28" width="1" height="1"/><rect x="30" y="28" width="1" height="1"/><rect x="38" y="28" width="1" height="1"/><rect x="39" y="28" width="1" height="1"/><rect x="45" y="28" width="1" height="1"/><rect x="47" y="28" width="1" height="1"/><rect x="11" y="29" width="1" height="1"/><rect x="18" y="29" width="1" height="1"/><rect x="20" y="29" width="1" height="1"/><rect x="28" y="29" width="1" height="1"/><rect x="39" y="29" width="1" height="1"/><rect x="47" y="29" width="1" height="1"/><rect x="11" y="30" width="1" height="1"/><rect x="12" y="30" width="1" height="1"/><rect x="13" y="30" width="1" height="1"/><rect x="14" y="30" width="1" height="1"/><rect x="15" y="30" width="1" height="1"/><rect x="16" y="30" width="1" height="1"/><rect x="17" y="30" width="1" height="1"/><rect x="18" y="30" width="1" height="1"/><rect x="20" y="30" width="1" height="1"/><rect x="21" y="30" width="1" height="1"/><rect x="22" y="30" width="1" height="1"/><rect x="23" y="30" width="1" height="1"/><rect x="24" y="30" width="1" height="1"/><rect x="25" y="30" width="1" height="1"/><rect x="26" y="30" width="1" height="1"/><rect x="27" y="30" width="1" height="1"/><rect x="28" y="30" width="1" height="1"/><rect x="30" y="30" width="1" height="1"/><rect x="38" y="30" width="1" height="1"/><rect x="39" y="30" width="1" height="1"/><rect x="40" y="30" width="1" height="1"/><rect x="41" y="30" width="1" height="1"/><rect x="42" y="30" width="1" height="1"/><rect x="43" y="30" width="1" height="1"/><rect x="44" y="30" width="1" height="1"/><rect x="45" y="30" width="1" height="1"/><rect x="46" y="30" width="1" height="1"/><rect x="47" y="30" width="1" height="1"/><rect x="11" y="31" width="1" height="1"/><rect x="12" y="31" width="1" height="1"/><rect x="13" y="31" width="1" height="1"/><rect x="14" y="31" width="1" height="1"/><rect x="15" y="31" width="1" height="1"/><rect x="16" y="31" width="1" height="1"/><rect x="17" y="31" width="1" height="1"/><rect x="18" y="31" width="1" height="1"/><rect x="20" y="31" width="1" height="1"/><rect x="21" y="31" width="1" height="1"/><rect x="22" y="31" width="1" height="1"/><rect x="23" y="31" width="1" height="1"/><rect x="24" y="31" width="1" height="1"/><rect x="25" y="31" width="1" height="1"/><rect x="26" y="31" width="1" height="1"/><rect x="27" y="31" width="1" height="1"/><rect x="28" y="31" width="1" height="1"/><rect x="39" y="31" width="1" height="1"/><rect x="40" y="31" width="1" height="1"/><rect x="41" y="31" width="1" height="1"/><rect x="42" y="31" width="1" height="1"/><rect x="43" y="31" width="1" height="1"/><rect x="44" y="31" width="1" height="1"/><rect x="45" y="31" width="1" height="1"/><rect x="46" y="31" width="1" height="1"/><rect x="47" y="31" width="1" height="1"/><rect x="11" y="32" width="1" height="1"/><rect x="18" y="32" width="1" height="1"/><rect x="20" y="32" width="1" height="1"/><rect x="28" y="32" width="1" height="1"/><rect x="30" y="32" width="1" height="1"/><rect x="38" y="32" width="1" height="1"/><rect x="39" y="32" width="1" height="1"/><rect x="47" y="32" width="1" height="1"/><rect x="11" y="33" width="1" height="1"/><rect x="18" y="33" width="1" height="1"/><rect x="20" y="33" width="1" height="1"/><rect x="28" y="33" width="1" height="1"/><rect x="30" y="33" width="1" height="1"/><rect x="32" y="33" width="1" height="1"/><rect x="34" y="33" width="1" height="1"/><rect x="36" y="33" width="1" height="1"/><rect x="38" y="33" width="1" height="1"/><rect x="39" y="33" width="1" height="1"/><rect x="47" y="33" width="1" height="1"/><rect x="11" y="34" width="1" height="1"/><rect x="12" y="34" width="1" height="1"/><rect x="18" y="34" width="1" height="1"/><rect x="20" y="34" width="1" height="1"/><rect x="22" y="34" width="1" height="1"/><rect x="28" y="34" width="1" height="1"/><rect x="30" y="34" width="1" height="1"/><rect x="32" y="34" width="1" height="1"/><rect x="34" y="34" width="1" height="1"/><rect x="36" y="34" width="1" height="1"/><rect x="38" y="34" width="1" height="1"/><rect x="39" y="34" width="1" height="1"/><rect x="41" y="34" width="1" height="1"/><rect x="47" y="34" width="1" height="1"/><rect x="11" y="35" width="1" height="1"/><rect x="13" y="35" width="1" height="1"/><rect x="18" y="35" width="1" height="1"/><rect x="20" y="35" width="1" height="1"/><rect x="23" y="35" width="1" height="1"/><rect x="28" y="35" width="1" height="1"/><rect x="39" y="35" width="1" height="1"/><rect x="42" y="35" width="1" height="1"/><rect x="47" y="35" width="1" height="1"/><rect x="11" y="36" width="1" height="1"/><rect x="14" y="36" width="1" height="1"/><rect x="18" y="36" width="1" height="1"/><rect x="20" y="36" width="1" height="1"/><rect x="24" y="36" width="1" height="1"/><rect x="28" y="36" width="1" height="1"/><rect x="30" y="36" width="1" height="1"/><rect x="38" y="36" width="1" height="1"/><rect x="39" y="36" width="1" height="1"/><rect x="43" y="36" width="1" height="1"/><rect x="47" y="36" width="1" height="1"/><rect x="11" y="37" width="1" height="1"/><rect x="14" y="37" width="1" height="1"/><rect x="18" y="37" width="1" height="1"/><rect x="20" y="37" width="1" height="1"/><rect x="24" y="37" width="1" height="1"/><rect x="28" y="37" width="1" height="1"/><rect x="39" y="37" width="1" height="1"/><rect x="43" y="37" width="1" height="1"/><rect x="47" y="37" width="1" height="1"/><rect x="11" y="38" width="1" height="1"/><rect x="15" y="38" width="1" height="1"/><rect x="18" y="38" width="1" height="1"/><rect x="20" y="38" width="1" height="1"/><rect x="25" y="38" width="1" height="1"/><rect x="28" y="38" width="1" height="1"/><rect x="30" y="38" width="1" height="1"/><rect x="38" y="38" width="1" height="1"/><rect x="39" y="38" width="1" height="1"/><rect x="44" y="38" width="1" height="1"/><rect x="47" y="38" width="1" height="1"/><rect x="11" y="39" width="1" height="1"/><rect x="16" y="39" width="1" height="1"/><rect x="18" y="39" width="1" height="1"/><rect x="20" y="39" width="1" height="1"/><rect x="26" y="39" width="1" height="1"/><rect x="28" y="39" width="1" height="1"/><rect x="39" y="39" width="1" height="1"/><rect x="45" y="39" width="1" height="1"/><rect x="47" y="39" width="1" height="1"/><rect x="11" y="40" width="1" height="1"/><rect x="18" y="40" width="1" height="1"/><rect x="20" y="40" width="1" height="1"/><rect x="28" y="40" width="1" height="1"/><rect x="30" y="40" width="1" height="1"/><rect x="38" y="40" width="1" height="1"/><rect x="39" y="40" width="1" height="1"/><rect x="47" y="40" width="1" height="1"/><rect x="11" y="41" width="1" height="1"/><rect x="12" y="41" width="1" height="1"/><rect x="13" y="41" width="1" height="1"/><rect x="14" y="41" width="1" height="1"/><rect x="15" y="41" width="1" height="1"/><rect x="16" y="41" width="1" height="1"/><rect x="17" y="41" width="1" height="1"/><rect x="18" y="41" width="1" height="1"/><rect x="20" y="41" width="1" height="1"/><rect x="21" y="41" width="1" height="1"/><rect x="22" y="41" width="1" height="1"/><rect x="23" y="41" width="1" height="1"/><rect x="24" y="41" width="1" height="1"/><rect x="25" y="41" width="1" height="1"/><rect x="26" y="41" width="1" height="1"/><rect x="27" y="41" width="1" height="1"/><rect x="28" y="41" width="1" height="1"/><rect x="39" y="41" width="1" height="1"/><rect x="40" y="41" width="1" height="1"/><rect x="41" y="41" width="1" height="1"/><rect x="42" y="41" width="1" height="1"/><rect x="43" y="41" width="1" height="1"/><rect x="44" y="41" width="1" height="1"/><rect x="45" y="41" width="1" height="1"/><rect x="46" y="41" width="1" height="1"/><rect x="47" y="41" width="1" height="1"/><rect x="11" y="42" width="1" height="1"/><rect x="12" y="42" width="1" height="1"/><rect x="13" y="42" width="1" height="1"/><rect x="14" y="42" width="1" height="1"/><rect x="15" y="42" width="1" height="1"/><rect x="16" y="42" width="1" height="1"/><rect x="17" y="42" width="1" height="1"/><rect x="18" y="42" width="1" height="1"/><rect x="20" y="42" width="1" height="1"/><rect x="21" y="42" width="1" height="1"/><rect x="22" y="42" width="1" height="1"/><rect x="23" y="42" width="1" height="1"/><rect x="24" y="42" width="1" height="1"/><rect x="25" y="42" width="1" height="1"/><rect x="26" y="42" width="1" height="1"/><rect x="27" y="42" width="1" height="1"/><rect x="28" y="42" width="1" height="1"/><rect x="30" y="42" width="1" height="1"/><rect x="38" y="42" width="1" height="1"/><rect x="39" y="42" width="1" height="1"/><rect x="40" y="42" width="1" height="1"/><rect x="41" y="42" width="1" height="1"/><rect x="42" y="42" width="1" height="1"/><rect x="43" y="42" width="1" height="1"/><rect x="44" y="42" width="1" height="1"/><rect x="45" y="42" width="1" height="1"/><rect x="46" y="42" width="1" height="1"/><rect x="47" y="42" width="1" height="1"/><rect x="11" y="43" width="1" height="1"/><rect x="18" y="43" width="1" height="1"/><rect x="20" y="43" width="1" height="1"/><rect x="28" y="43" width="1" height="1"/><rect x="39" y="43" width="1" height="1"/><rect x="47" y="43" width="1" height="1"/><rect x="11" y="44" width="1" height="1"/><rect x="12" y="44" width="1" height="1"/><rect x="18" y="44" width="1" height="1"/><rect x="20" y="44" width="1" height="1"/><rect x="22" y="44" width="1" height="1"/><rect x="28" y="44" width="1" height="1"/><rect x="30" y="44" width="1" height="1"/><rect x="32" y="44" width="1" height="1"/><rect x="34" y="44" width="1" height="1"/><rect x="36" y="44" width="1" height="1"/><rect x="38" y="44" width="1" height="1"/><rect x="39" y="44" width="1" height="1"/><rect x="41" y="44" width="1" height="1"/><rect x="47" y="44" width="1" height="1"/><rect x="11" y="45" width="1" height="1"/><rect x="13" y="45" width="1" height="1"/><rect x="18" y="45" width="1" height="1"/><rect x="20" y="45" width="1" height="1"/><rect x="23" y="45" width="1" height="1"/><rect x="28" y="45" width="1" height="1"/><rect x="39" y="45" width="1" height="1"/><rect x="42" y="45" width="1" height="1"/><rect x="47" y="45" width="1" height="1"/><rect x="11" y="46" width="1" height="1"/><rect x="14" y="46" width="1" height="1"/><rect x="18" y="46" width="1" height="1"/><rect x="20" y="46" width="1" height="1"/><rect x="24" y="46" width="1" height="1"/><rect x="28" y="46" width="1" height="1"/><rect x="39" y="46" width="1" height="1"/><rect x="43" y="46" width="1" height="1"/><rect x="47" y="46" width="1" height="1"/><rect x="11" y="47" width="1" height="1"/><rect x="14" y="47" width="1" height="1"/><rect x="18" y="47" width="1" height="1"/><rect x="20" y="47" width="1" height="1"/><rect x="24" y="47" width="1" height="1"/><rect x="28" y="47" width="1" height="1"/><rect x="39" y="47" width="1" height="1"/><rect x="43" y="47" width="1" height="1"/><rect x="47" y="47" width="1" height="1"/><rect x="11" y="48" width="1" height="1"/><rect x="15" y="48" width="1" height="1"/><rect x="18" y="48" width="1" height="1"/><rect x="20" y="48" width="1" height="1"/><rect x="25" y="48" width="1" height="1"/><rect x="28" y="48" width="1" height="1"/><rect x="39" y="48" width="1" height="1"/><rect x="44" y="48" width="1" height="1"/><rect x="47" y="48" width="1" height="1"/><rect x="11" y="49" width="1" height="1"/><rect x="16" y="49" width="1" height="1"/><rect x="18" y="49" width="1" height="1"/><rect x="20" y="49" width="1" height="1"/><rect x="26" y="49" width="1" height="1"/><rect x="28" y="49" width="1" height="1"/><rect x="39" y="49" width="1" height="1"/><rect x="45" y="49" width="1" height="1"/><rect x="47" y="49" width="1" height="1"/><rect x="11" y="50" width="1" height="1"/><rect x="18" y="50" width="1" height="1"/><rect x="20" y="50" width="1" height="1"/><rect x="28" y="50" width="1" height="1"/><rect x="39" y="50" width="1" height="1"/><rect x="47" y="50" width="1" height="1"/><rect x="11" y="51" width="1" height="1"/><rect x="18" y="51" width="1" height="1"/><rect x="20" y="51" width="1" height="1"/><rect x="28" y="51" width="1" height="1"/><rect x="39" y="51" width="1" height="1"/><rect x="47" y="51" width="1" height="1"/><rect x="11" y="52" width="1" height="1"/><rect x="12" y="52" width="1" height="1"/><rect x="13" y="52" width="1" height="1"/><rect x="14" y="52" width="1" height="1"/><rect x="15" y="52" width="1" height="1"/><rect x="16" y="52" width="1" height="1"/><rect x="17" y="52" width="1" height="1"/><rect x="18" y="52" width="1" height="1"/><rect x="20" y="52" width="1" height="1"/><rect x="21" y="52" width="1" height="1"/><rect x="22" y="52" width="1" height="1"/><rect x="23" y="52" width="1" height="1"/><rect x="24" y="52" width="1" height="1"/><rect x="25" y="52" width="1" height="1"/><rect x="26" y="52" width="1" height="1"/><rect x="27" y="52" width="1" height="1"/><rect x="28" y="52" width="1" height="1"/><rect x="39" y="52" width="1" height="1"/><rect x="40" y="52" width="1" height="1"/><rect x="41" y="52" width="1" height="1"/><rect x="42" y="52" width="1" height="1"/><rect x="43" y="52" width="1" height="1"/><rect x="44" y="52" width="1" height="1"/><rect x="45" y="52" width="1" height="1"/><rect x="46" y="52" width="1" height="1"/><rect x="47" y="52" width="1" height="1"/></g></svg></span>
+    <span class="head"><span class="gname">Golf</span><span class="chips"><span class="chip">2 to 8 players</span><span class="chip">cards 1 to 150</span><span class="chip">≈ 30 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">Just like golf, the lowest score wins: everyone improves their course of 12 cards by swapping bad values for good ones.</p>
+    
+    <p>Values range from −2 to 12. A single <strong>Eagle (−5)</strong> card: the best card in the deck.</p>
+<p><strong>Setup</strong></p>
+<ol>
+<li>Each player gets 12 cards face down and lays them out in front of them in 3 rows of 4: this is their course. Don't look at them.</li>
+<li>Everyone turns 2 cards of their course face up, of their choice.</li>
+<li>The rest is the draw pile. Turn the top card over next to it: this starts the discard pile.</li>
+<li>The player with the highest visible total starts.</li>
+</ol>
+<p><strong>On your turn</strong>, choose one of two options:</p>
+<ul>
+<li><strong>Take the top discard</strong>: you must put it into your course, replacing a hidden or visible card. The replaced card goes face up onto the discard pile.</li>
+<li><strong>Draw</strong>: look at the card. Either keep it and replace a card of your course (as above), or throw it onto the discard pile and turn one of your hidden cards face up.</li>
+</ul>
+<p><strong>Cleared column</strong>: as soon as the 3 visible cards of a column have the same value, discard them. That column disappears and no longer counts.</p>
+<p><strong>End of the round</strong></p>
+<ul>
+<li>As soon as a player has turned all their cards face up, every other player takes one last turn.</li>
+<li>Everyone turns their hidden cards over and adds up their course.</li>
+<li>The player who finished first must have the lowest score of the round. If not, they take a <strong>10-point penalty</strong>.</li>
+</ul>
+<p><strong>End of the game</strong>: when a player reaches 100 points or more, the game ends. The lowest total wins.</p>
+  </div>
+</details>
+<details class="drawer" id="last" name="jeux" style="--game:#F2D34B">
+  <summary>
+    <span class="num">02</span>
+    <span class="medal"><svg width="40" height="40" viewBox="0 0 200 200" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><defs><mask id="lastm4" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="white"/><rect x="88" y="38" width="86" height="120" rx="14" transform="rotate(10 131 98)" fill="black"/></mask></defs><g mask="url(#lastm4)" stroke-dasharray="10 9"><rect x="28" y="56" width="58" height="84" rx="8" transform="rotate(-24 57 98)"/><rect x="58" y="40" width="58" height="84" rx="8" transform="rotate(-8 87 82)"/></g><rect x="96" y="46" width="70" height="104" rx="8" transform="rotate(10 131 98)"/><g transform="rotate(10 131 98)" stroke-width="9" stroke-linecap="square"><path d="M117 74 L145 74 M131 74 L131 122 M117 122 L145 122"/></g></svg></span>
+    <span class="head"><span class="gname">Last</span><span class="chips"><span class="chip">2 to 10 players</span><span class="chip">cards 1 to 117</span><span class="chip">≈ 20 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">The first player to play their whole hand wins the round, as long as they shout &quot;Last!&quot; at the right moment.</p>
+    
+    <p>The deck has 4 families, each recognisable by its shape: Circle, Square, Triangle and Star. Each family has two copies of each number from 0 to 9, one Saute (Skip), one Double saut (Double skip), one Demi-tour (Reverse), two Pioche 2 (Draw 2), one Don (Gift) and one Miroir (Mirror). On top of these there are 4 Au choix (Wild), 4 Pioche 4 au choix (Wild draw 4) and a single Nouvelle main (New hand).</p>
+<p><strong>Setup</strong>: deal 7 cards to each player. The rest is the draw pile. Turn the top card over to start the discard pile; if it is an action card, put it back in the pile and turn over another one.</p>
+<p><strong>On your turn</strong></p>
+<ul>
+<li>Play a card of <strong>the same family</strong> or with <strong>the same number or symbol</strong> as the top card.</li>
+<li>Au choix and Pioche 4 au choix can be played on any card.</li>
+<li>Can't or don't want to play? Draw 1 card. If it fits, you may play it straight away; otherwise it's the next player's turn.</li>
+</ul>
+<p><strong>Action cards</strong></p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saute (Skip)</td>
+<td>The next player misses their turn.</td>
+</tr>
+<tr>
+<td>Double saut (Double skip)</td>
+<td>The next 2 players miss their turn, counting around the table, you included. With 3 players you play again; with 2 players it has no effect.</td>
+</tr>
+<tr>
+<td>Demi-tour (Reverse)</td>
+<td>The direction of play is reversed. With two players, you play again.</td>
+</tr>
+<tr>
+<td>Pioche 2 (Draw 2)</td>
+<td>The next player draws 2 cards and misses their turn.</td>
+</tr>
+<tr>
+<td>Don (Gift)</td>
+<td>You give a card from your hand to the player of your choice.</td>
+</tr>
+<tr>
+<td>Miroir (Mirror)</td>
+<td>It repeats the effect of the action card it covers. On a number, it has no effect.</td>
+</tr>
+<tr>
+<td>Au choix (Wild)</td>
+<td>You choose the family the next player must play.</td>
+</tr>
+<tr>
+<td>Pioche 4 au choix (Wild draw 4)</td>
+<td>You choose the family; the next player draws 4 cards and misses their turn.</td>
+</tr>
+<tr>
+<td>Nouvelle main (New hand)</td>
+<td>Can be played at any time, even outside your turn. The next player slides their whole hand under the draw pile and draws the same number of cards. Play resumes after you.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Shouting "Last!"</strong>: when you play your second-to-last card, announce "Last!". If another player notices you forgot before the next player has played, you draw 2 cards.</p>
+<p><strong>End of the round and scoring</strong>: the first player with no cards left wins the round. The others count the cards left in their hand as penalty points: a number is worth its value, an action card 10 points, the Double saut 20 points, Au choix, Pioche 4 au choix and Nouvelle main 25 points.</p>
+<p><strong>End of the game</strong>: when a player goes over 200 penalty points, the game ends. The lowest total wins. For a quick game, a single round is enough.</p>
+  </div>
+</details>
+<details class="drawer" id="classique" name="jeux" style="--game:#10362F">
+  <summary>
+    <span class="num">03</span>
+    <span class="medal"><svg width="40" height="40" viewBox="0 0 200 200" fill="none" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><path d="M0 0.95 C-0.35 0.6 -1 0.2 -1 -0.35 C-1 -0.75 -0.7 -0.95 -0.45 -0.95 C-0.2 -0.95 -0.05 -0.8 0 -0.62 C0.05 -0.8 0.2 -0.95 0.45 -0.95 C0.7 -0.95 1 -0.75 1 -0.35 C1 0.2 0.35 0.6 0 0.95 Z" transform="translate(100.0 62.0) rotate(0) scale(22)" fill="#C8574B"/><path d="M0 -1 C-0.3 -0.6 -1 -0.25 -1 0.2 C-1 0.5 -0.78 0.68 -0.5 0.68 C-0.28 0.68 -0.12 0.58 -0.06 0.45 Q-0.08 0.8 -0.3 1 L0.3 1 Q0.08 0.8 0.06 0.45 C0.12 0.58 0.28 0.68 0.5 0.68 C0.78 0.68 1 0.5 1 0.2 C1 -0.25 0.3 -0.6 0 -1 Z" transform="translate(138.0 100.0) rotate(90) scale(22)" fill="#E9CC7A"/><path d="M0 -1 Q0.2 -0.38 0.72 0 Q0.2 0.38 0 1 Q-0.2 0.38 -0.72 0 Q-0.2 -0.38 0 -1 Z" transform="translate(100.0 138.0) rotate(180) scale(22)" fill="#C8574B"/><path d="M-0.4 -0.52 A0.4 0.4 0 1 0 0.4 -0.52 A0.4 0.4 0 1 0 -0.4 -0.52 Z M-0.92 0.12 A0.4 0.4 0 1 0 -0.12 0.12 A0.4 0.4 0 1 0 -0.92 0.12 Z M0.12 0.12 A0.4 0.4 0 1 0 0.92 0.12 A0.4 0.4 0 1 0 0.12 0.12 Z M-0.25 0.05 A0.25 0.25 0 1 0 0.25 0.05 A0.25 0.25 0 1 0 -0.25 0.05 Z M-0.07 0.2 Q-0.08 0.75 -0.3 1 L0.3 1 Q0.08 0.75 0.07 0.2 Z" transform="translate(62.0 100.0) rotate(270) scale(22)" fill="#E9CC7A"/></svg></span>
+    <span class="head"><span class="gname">Classique</span><span class="chips"><span class="chip">2 to 8 players</span><span class="chip">cards 1 to 108</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead"><em>Classic.</em> Two decks of 52 cards and 4 jokers: everything you need to play all the traditional card games.</p>
+    
+    <p>Each card has a small <strong>A</strong> or <strong>B</strong> mark next to its value. For a game that uses a single deck, keep only the A cards (or only the B cards).</p>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Cards to keep</th>
+<th>Players</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>War</td>
+<td>1 deck of 52</td>
+<td>2</td>
+</tr>
+<tr>
+<td>President</td>
+<td>1 deck of 52 (+ 2 jokers if you like)</td>
+<td>3 to 7</td>
+</tr>
+<tr>
+<td>Belote</td>
+<td>1 deck, 7 to Ace (32 cards)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Poker</td>
+<td>1 deck of 52</td>
+<td>2 to 8</td>
+</tr>
+<tr>
+<td>Rummy</td>
+<td>2 decks + 4 jokers (108 cards)</td>
+<td>2 to 6</td>
+</tr>
+<tr>
+<td>Canasta</td>
+<td>2 decks + 4 jokers (108 cards)</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>War (2 players)</strong>: deal out the whole deck. Both players turn over their top card at the same time; the higher card (Ace is highest) wins both. In case of a tie, each player plays one card face down then one face up: the higher card wins the whole pile. The player who collects all the cards wins.</p>
+<p><strong>President (3 to 7 players)</strong>: deal out the whole deck. The first player plays one card, or several cards of the same value. In turn, each player must play the same number of cards of a higher value, or pass. When everyone passes, the last player who played clears the pile and leads again. Order of values: 3 (lowest) up to Ace, then 2 (highest). The first player out of cards becomes President; the last one is the Scum and must give their 2 best cards to the President in the next round, who gives back 2 cards of their choice.</p>
+  </div>
+</details>
+<details class="drawer" id="plein-gaz" name="jeux" style="--game:#D9C3A0">
+  <summary>
+    <span class="num">04</span>
+    <span class="medal"><svg width="40" height="40" viewBox="0 0 200 200" fill="none" stroke="#2A1B10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><path d="M30 140 L30 124 Q34 112 52 110 L72 92 Q80 86 96 86 L124 86 Q134 86 142 96 L156 110 Q172 112 174 124 L174 140 L160 140 A18 18 0 0 0 124 140 L80 140 A18 18 0 0 0 44 140 Z"/><path d="M78 108 L88 94 L108 94 L108 108 Z M114 108 L114 94 L126 94 Q132 94 138 104 L140 108 Z"/><circle cx="62" cy="142" r="14"/><circle cx="62" cy="142" r="5"/><circle cx="142" cy="142" r="14"/><circle cx="142" cy="142" r="5"/><circle cx="168" cy="120" r="3"/><path d="M8 112 L22 112 M4 124 L20 124 M10 136 L22 136 M20 160 L180 160"/></svg></span>
+    <span class="head"><span class="gname">Plein Gaz</span><span class="chips"><span class="chip">2 to 4 players</span><span class="chip">cards 1 to 114</span><span class="chip">≈ 30 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead"><em>Full Throttle.</em> A race: the first to drive exactly 800 km wins, while the others try to push them off the road.</p>
+    
+    <p><strong>Setup</strong>: everyone gets 6 cards. The rest is the draw pile. At the start, every car is stopped.</p>
+<p><strong>In front of you</strong>, three spaces: the <strong>track</strong> (your car's condition), the <strong>speed</strong> and your <strong>kilometres</strong>.</p>
+<p><strong>On your turn</strong>: draw 1 card, then play 1 card or discard 1. You always have 6 cards in hand at the end of your turn.</p>
+<p><strong>Driving</strong></p>
+<ul>
+<li>To play kilometres, your track must show a <strong>Drapeau vert</strong> (Green flag).</li>
+<li>Distance cards (25, 50, 75, 100, 200 km) add up. At most two 200 km cards per round.</li>
+<li>You must finish exactly on 800 km: you can't go over.</li>
+</ul>
+<p><strong>Attacks, repairs and safeties</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attack (on an opponent)</th>
+<th>Repair (on yourself)</th>
+<th>Safety (for the whole game)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tonneau (Rollover)</td>
+<td>Dépanneuse (Tow truck)</td>
+<td>Réflexes de pilote (Driver's reflexes)</td>
+</tr>
+<tr>
+<td>Réservoir vide (Empty tank)</td>
+<td>Le plein (Fill-up)</td>
+<td>Voiture électrique (Electric car)</td>
+</tr>
+<tr>
+<td>Clous sur la route (Nails on the road)</td>
+<td>Roue neuve (New tyre)</td>
+<td>Protection crevaison (Puncture-proof)</td>
+</tr>
+<tr>
+<td>Drapeau rouge (Red flag)</td>
+<td>Drapeau vert (Green flag)</td>
+<td>Sirène de police (Police siren)</td>
+</tr>
+<tr>
+<td>Zone de travaux (Roadworks)</td>
+<td>Fin des travaux (End of roadworks)</td>
+<td>Sirène de police (Police siren)</td>
+</tr>
+<tr>
+<td>Flaque d'huile (Oil slick)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Attack</strong>: play it on the track of an opponent who is driving. They are stuck until they play the matching repair. The Zone de travaux goes on their speed: while it stays, they can only play 25 and 50 km cards.</li>
+<li><strong>Flaque d'huile</strong>: the targeted opponent removes the last distance card they played and discards it: they go backwards. The effect is immediate; no repair or safety stops it. The Flaque then goes to the discard pile.</li>
+<li><strong>Repair</strong>: play it on your own track. After a Dépanneuse, Le plein or a Roue neuve, you still need a Drapeau vert to get going again.</li>
+<li><strong>Arrêt au stand</strong> (Pit stop): removes all attacks on you at once, and you set off again without needing a Drapeau vert. In exchange, you miss your next turn.</li>
+<li><strong>Safety</strong>: play it face up in front of you; nobody can hit you with that attack any more. The Sirène de police protects you from the Drapeau rouge and the Zone de travaux, and lets you drive without a Drapeau vert. After playing a safety, you play again.</li>
+</ul>
+<p><strong>Counter-attack</strong>: if an opponent attacks you while you hold the matching safety in hand, play it right away, even outside your turn. The attack is cancelled and it's your turn.</p>
+<p><strong>End of the round</strong>: as soon as a player reaches exactly 800 km. If the draw pile is empty, keep playing without drawing until nobody can play.</p>
+<p><strong>Scoring</strong>: 1 point per km driven, 100 points per safety played, 200 per counter-attack, 300 for the player who completes the 800 km. Over several rounds, the first to 3,000 points wins.</p>
+  </div>
+</details>
+<details class="drawer" id="odds" name="jeux" style="--game:#6D4AA8">
+  <summary>
+    <span class="num">05</span>
+    <span class="medal"><div style="width:40px; height:40px; border-radius:50%; background:#111111; display:flex; align-items:center; justify-content:center"><svg width="32" height="32" viewBox="0 0 200 200" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><path d="M44 40 Q30 150 100 166 Q170 150 156 40"/><path d="M64 40 Q54 136 100 148 Q146 136 136 40"/><path d="M44 40 L64 40 M136 40 L156 40"/><circle cx="50" cy="60" r="2.6"/><circle cx="48" cy="84" r="2.6"/><circle cx="52" cy="108" r="2.6"/><circle cx="64" cy="132" r="2.6"/><circle cx="136" cy="132" r="2.6"/><circle cx="148" cy="108" r="2.6"/><circle cx="152" cy="84" r="2.6"/><circle cx="150" cy="60" r="2.6"/><path d="M100 86 Q104 110 114 124" stroke-width="4"/><path d="M0 0 C -14 -6 -16 -24 -6 -26 C -2 -27 0 -22 0 -19 C 0 -22 2 -27 6 -26 C 16 -24 14 -6 0 0 Z" transform="translate(100 86) rotate(45) scale(1.0)" stroke-width="4"/><path d="M0 0 C -14 -6 -16 -24 -6 -26 C -2 -27 0 -22 0 -19 C 0 -22 2 -27 6 -26 C 16 -24 14 -6 0 0 Z" transform="translate(100 86) rotate(135) scale(1.0)" stroke-width="4"/><path d="M0 0 C -14 -6 -16 -24 -6 -26 C -2 -27 0 -22 0 -19 C 0 -22 2 -27 6 -26 C 16 -24 14 -6 0 0 Z" transform="translate(100 86) rotate(225) scale(1.0)" stroke-width="4"/><path d="M0 0 C -14 -6 -16 -24 -6 -26 C -2 -27 0 -22 0 -19 C 0 -22 2 -27 6 -26 C 16 -24 14 -6 0 0 Z" transform="translate(100 86) rotate(315) scale(1.0)" stroke-width="4"/><path d="M30 156 L30 164 M26 160 L34 160"/><path d="M172 162 L172 170 M168 166 L176 166"/></svg></div></span>
+    <span class="head"><span class="gname">Odds</span><span class="chips"><span class="chip">3 to 10 players</span><span class="chip">cards 1 to 96</span><span class="chip">≈ 20 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">A game of nerve: take cards as long as you dare, but one duplicate number and you lose everything you collected this round.</p>
+    
+    <p>The deck contains one 0, one 1, two 2s, three 3s… up to twelve 12s: the higher the number, the more common it is, so the riskier. On top of these there are 10 action cards (3 Bloqué, 2 Tirage de trois cartes, 4 Une vie supplémentaire, 1 Échange) and 7 bonuses.</p>
+<p><strong>A round</strong></p>
+<ol>
+<li>The dealer places one card face up in front of each player.</li>
+<li>Then, in turn, they ask each player still in the race: <strong>"More or stop?"</strong></li>
+<li><strong>More</strong>: you get a new card face up. <strong>Stop</strong>: you keep your points for the round and receive nothing more.</li>
+<li>The round goes on until nobody is left in the race.</li>
+</ol>
+<p><strong>Bust!</strong> If you receive a number you already have in front of you, you bust: 0 points for this round.</p>
+<p><strong>Jackpot!</strong> If you collect 6 different numbers, the round ends immediately for everyone and you score 20 extra points.</p>
+<p><strong>Action cards</strong>: when you receive one, it applies straight away.</p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bloqué (Freeze)</td>
+<td>Give it to a player still in the race, you included: they stop and keep their points.</td>
+</tr>
+<tr>
+<td>Tirage de trois cartes (Draw three)</td>
+<td>Give it to a player still in the race, you included: they receive 3 cards in a row, one at a time.</td>
+</tr>
+<tr>
+<td>Une vie supplémentaire (Extra life)</td>
+<td>Keep it. The next time you receive a duplicate number, discard that number and this card, and stay in the race. You can only hold one at a time: a second one goes to another player still in the race.</td>
+</tr>
+<tr>
+<td>Échange (Swap)</td>
+<td>Swap one of your number cards with a number card of a player still in the race. If either of you ends up with a duplicate, they bust (unless they hold an extra life).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bonuses</strong> (+1, +3, +5, +7, +9, +11) add to your score for the round. The <strong>×2</strong> doubles the total of your numbers, before the other bonuses. Bonuses don't count towards the Jackpot, and they are lost if you bust.</p>
+<p><strong>Round score</strong>: total of your numbers (doubled with the ×2) + bonuses + 20 for a Jackpot.</p>
+<p><strong>End of the game</strong>: at the end of a round, if a player has 200 points or more, the game ends. The highest total wins.</p>
+  </div>
+</details>
+<details class="drawer" id="tarot" name="jeux" style="--game:#241A3D">
+  <summary>
+    <span class="num">06</span>
+    <span class="medal"><svg width="40" height="40" viewBox="0 0 200 200" fill="none" stroke="#EADBB8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><path d="M136.5 128.9 L136.1 129.6 L135.6 130.4 L135.2 131.1 L134.8 131.9 L134.3 132.6 L133.8 133.4 L133.4 134.1 L132.9 134.8 L132.4 135.5 L131.8 136.2 L131.3 136.9 L130.8 137.6 L130.2 138.3 L129.6 138.9 L129.0 139.6 L128.5 140.2 L127.8 140.9 L127.2 141.5 L126.6 142.1 L126.0 142.7 L125.3 143.3 L124.7 143.8 L124.0 144.4 L123.3 145.0 L122.6 145.5 L122.0 146.0 L121.3 146.6 L120.5 147.1 L119.8 147.5 L119.1 148.0 L118.4 148.5 L117.6 148.9 L116.9 149.4 L116.1 149.8 L115.3 150.2 L114.5 150.6 L113.8 151.0 L113.0 151.4 L112.2 151.7 L111.4 152.1 L110.6 152.4 L109.8 152.7 L108.9 153.0 L108.1 153.3 L107.3 153.6 L106.5 153.9 L105.6 154.1 L104.8 154.3 L103.9 154.6 L103.1 154.8 L102.2 154.9 L101.4 155.1 L100.5 155.3 L99.7 155.4 L98.8 155.5 L97.9 155.6 L97.1 155.7 L96.2 155.8 L95.3 155.9 L94.4 155.9 L93.6 156.0 L92.7 156.0 L91.8 156.0 L91.0 156.0 L90.1 156.0 L89.2 155.9 L88.3 155.9 L87.5 155.8 L86.6 155.7 L85.7 155.6 L84.9 155.5 L84.0 155.4 L83.2 155.2 L82.3 155.0 L81.4 154.9 L80.6 154.7 L79.7 154.5 L78.9 154.3 L78.1 154.0 L77.2 153.8 L76.4 153.5 L75.6 153.2 L74.7 152.9 L73.9 152.6 L73.1 152.3 L72.3 152.0 L71.5 151.6 L70.7 151.2 L69.9 150.9 L69.1 150.5 L68.4 150.1 L67.6 149.6 L66.9 149.2 L66.1 148.8 L65.4 148.3 L64.6 147.8 L63.9 147.4 L63.2 146.9 L62.5 146.4 L61.8 145.8 L61.1 145.3 L60.4 144.8 L59.7 144.2 L59.1 143.6 L58.4 143.0 L57.8 142.5 L57.1 141.8 L56.5 141.2 L55.9 140.6 L55.3 140.0 L54.7 139.3 L54.2 138.7 L53.6 138.0 L53.0 137.3 L52.5 136.6 L52.0 136.0 L51.4 135.3 L50.9 134.5 L50.5 133.8 L50.0 133.1 L49.5 132.4 L49.1 131.6 L48.6 130.9 L48.2 130.1 L47.8 129.3 L47.4 128.5 L47.0 127.8 L46.6 127.0 L46.3 126.2 L45.9 125.4 L45.6 124.6 L45.3 123.8 L45.0 122.9 L44.7 122.1 L44.4 121.3 L44.1 120.5 L43.9 119.6 L43.7 118.8 L43.4 117.9 L43.2 117.1 L43.1 116.2 L42.9 115.4 L42.7 114.5 L42.6 113.7 L42.5 112.8 L42.4 111.9 L42.3 111.1 L42.2 110.2 L42.1 109.3 L42.1 108.4 L42.0 107.6 L42.0 106.7 L42.0 105.8 L42.0 105.0 L42.0 104.1 L42.1 103.2 L42.1 102.3 L42.2 101.5 L42.3 100.6 L42.4 99.7 L42.5 98.9 L42.6 98.0 L42.8 97.2 L43.0 96.3 L43.1 95.4 L43.3 94.6 L43.5 93.7 L43.7 92.9 L44.0 92.1 L44.2 91.2 L44.5 90.4 L44.8 89.6 L45.1 88.7 L45.4 87.9 L45.7 87.1 L46.0 86.3 L46.4 85.5 L46.8 84.7 L47.1 83.9 L47.5 83.1 L47.9 82.4 L48.4 81.6 L48.8 80.9 L49.2 80.1 L49.7 79.4 L50.2 78.6 L50.6 77.9 L51.1 77.2 L51.6 76.5 L52.2 75.8 L52.7 75.1 L53.2 74.4 L53.8 73.7 L54.4 73.1 L55.0 72.4 L55.5 71.8 L56.2 71.1 L56.8 70.5 L57.4 69.9 L58.0 69.3 L58.7 68.7 L59.3 68.2 L60.0 67.6 L60.7 67.0 L61.4 66.5 L62.0 66.0 L62.7 65.4 L63.5 64.9 L64.2 64.5 L64.9 64.0 L65.6 63.5 L66.4 63.1 L67.1 62.6 L67.9 62.2 L68.7 61.8 L69.5 61.4 L70.2 61.0 L71.0 60.6 L71.8 60.3 L72.6 59.9 L73.4 59.6 L74.2 59.3 L75.1 59.0 L75.9 58.7 L76.7 58.4 L77.5 58.1"/><circle cx="104" cy="96" r="46"/><path d="M74 96 Q104 66 134 96 Q104 126 74 96 Z" fill="none"/><circle cx="104" cy="96" r="11"/><circle cx="104" cy="96" r="4.4" fill="#EADBB8"/><path d="M85.2 85.1 L81.7 78.0 M93.6 81.2 L91.6 71.7 M104.0 79.8 L104.0 69.5 M114.4 81.2 L116.4 71.7 M122.8 85.1 L126.3 78.0"/></svg></span>
+    <span class="head"><span class="gname">Tarot</span><span class="chips"><span class="chip">3 to 5 players</span><span class="chip">cards 1 to 78</span><span class="chip">≈ 45 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">Traditional French tarot: one player, the taker, plays against the others and must collect enough points in their tricks.</p>
+    
+    <p>The deck: 4 suits of 14 cards (1 to 10, Valet / Jack, Cavalier / Knight, Dame / Queen, Roi / King), 21 numbered trumps and the Excuse. Three cards are <strong>oudlers</strong> (bouts): the Petit (trump 1), the 21 and the Excuse.</p>
+<p><strong>Dealing</strong></p>
+<table>
+<thead>
+<tr>
+<th>Players</th>
+<th>Cards per player</th>
+<th>Dog (chien)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>24</td>
+<td>6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>18</td>
+<td>6</td>
+</tr>
+<tr>
+<td>5</td>
+<td>15</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bidding</strong>: in turn, each player passes or bids a contract higher than the previous one. The highest bidder becomes the taker.</p>
+<table>
+<thead>
+<tr>
+<th>Contract</th>
+<th>The dog</th>
+<th>Points multiplied by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Petite (Small)</td>
+<td>The taker takes it and discards the same number of cards</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Garde (Guard)</td>
+<td>Same</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Garde sans (Guard without)</td>
+<td>It goes to the taker without being looked at</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Garde contre (Guard against)</td>
+<td>It goes to the opponents without being looked at</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p>With 5 players, the taker names a King: whoever holds it secretly plays on the taker's side.</p>
+<p><strong>Playing tricks</strong></p>
+<ul>
+<li>You must follow the suit led. You don't have it? You must play a trump. No trumps? Play anything.</li>
+<li>When trumps are played, you must play higher than the highest trump already played if you can.</li>
+<li>The Excuse can be played at any time, never wins the trick and stays with its owner (who gives a low card in exchange).</li>
+</ul>
+<p><strong>Counting</strong>: oudlers and Kings are worth 4.5 points, Queens 3.5, Knights 2.5, Jacks 1.5, all other cards 0.5.</p>
+<table>
+<thead>
+<tr>
+<th>Taker's oudlers</th>
+<th>Points needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>56</td>
+</tr>
+<tr>
+<td>1</td>
+<td>51</td>
+</tr>
+<tr>
+<td>2</td>
+<td>41</td>
+</tr>
+<tr>
+<td>3</td>
+<td>36</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Score</strong>: (25 + the difference between points made and points needed) × the contract multiplier. Each opponent pays this amount to the taker if they succeed, and receives it if they fail. Bonus: 10 points (× multiplier) if the Petit wins the last trick.</p>
+  </div>
+</details>
+<details class="drawer" id="deminage" name="jeux" style="--game:#2F3E8C">
+  <summary>
+    <span class="num">07</span>
+    <span class="medal"><div style="position:relative; width:40px; height:40px"><div style="position:absolute; left:-5px; top:-5px; opacity:0.25"><svg width="49" height="49" viewBox="0 0 200 200" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><circle cx="92" cy="118" r="58"/><path d="M141 55 L155 69 L141 83 L127 69 Z"/><path d="M148 62 C160 50 156 36 170 30"/><path d="M174 14 L174 21 M174 35 L174 42 M160 28 L167 28 M181 28 L188 28 M164 18 L169 23 M184 38 L179 33 M184 18 L179 23 M164 38 L169 33"/><circle cx="92" cy="118" r="50"/><path d="M92.0 77.0 L92.0 70.0 M96.6 74.2 L97.0 70.3 M101.1 75.0 L102.0 71.0 M105.6 76.2 L106.8 72.3 M109.9 77.8 L111.5 74.1 M112.5 82.5 L116.0 76.4 M117.9 82.4 L120.2 79.2 M121.4 85.3 L124.1 82.3 M124.7 88.6 L127.7 85.9 M127.6 92.1 L130.8 89.8 M127.5 97.5 L133.6 94.0 M132.2 100.1 L135.9 98.5 M133.8 104.4 L137.7 103.2 M135.0 108.9 L139.0 108.0 M135.8 113.4 L139.7 113.0 M133.0 118.0 L140.0 118.0 M135.8 122.6 L139.7 123.0 M135.0 127.1 L139.0 128.0 M133.8 131.6 L137.7 132.8 M132.2 135.9 L135.9 137.5 M127.5 138.5 L133.6 142.0 M127.6 143.9 L130.8 146.2 M124.7 147.4 L127.7 150.1 M121.4 150.7 L124.1 153.7 M117.9 153.6 L120.2 156.8 M112.5 153.5 L116.0 159.6 M109.9 158.2 L111.5 161.9 M105.6 159.8 L106.8 163.7 M101.1 161.0 L102.0 165.0 M96.6 161.8 L97.0 165.7 M92.0 159.0 L92.0 166.0 M87.4 161.8 L87.0 165.7 M82.9 161.0 L82.0 165.0 M78.4 159.8 L77.2 163.7 M74.1 158.2 L72.5 161.9 M71.5 153.5 L68.0 159.6 M66.1 153.6 L63.8 156.8 M62.6 150.7 L59.9 153.7 M59.3 147.4 L56.3 150.1 M56.4 143.9 L53.2 146.2 M56.5 138.5 L50.4 142.0 M51.8 135.9 L48.1 137.5 M50.2 131.6 L46.3 132.8 M49.0 127.1 L45.0 128.0 M48.2 122.6 L44.3 123.0 M51.0 118.0 L44.0 118.0 M48.2 113.4 L44.3 113.0 M49.0 108.9 L45.0 108.0 M50.2 104.4 L46.3 103.2 M51.8 100.1 L48.1 98.5 M56.5 97.5 L50.4 94.0 M56.4 92.1 L53.2 89.8 M59.3 88.6 L56.3 85.9 M62.6 85.3 L59.9 82.3 M66.1 82.4 L63.8 79.2 M71.5 82.5 L68.0 76.4 M74.1 77.8 L72.5 74.1 M78.4 76.2 L77.2 72.3 M82.9 75.0 L82.0 71.0 M87.4 74.2 L87.0 70.3"/><path d="M92 118 L70.7 103.1 M92 118 L126.6 98.0"/><circle cx="92" cy="118" r="3" fill="#FFFFFF"/><path d="M34 112 L28 112 L28 124 L34 124 M28 115 L25 115 L25 121 L28 121"/><text x="92" y="97" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="9" letter-spacing="2.2" fill="#FFFFFF" stroke="none">BORING</text></svg></div><div style="position:absolute; left:-2px; top:-2px; opacity:0.45"><svg width="44" height="44" viewBox="0 0 200 200" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><circle cx="92" cy="118" r="58"/><path d="M141 55 L155 69 L141 83 L127 69 Z"/><path d="M148 62 C160 50 156 36 170 30"/><path d="M174 14 L174 21 M174 35 L174 42 M160 28 L167 28 M181 28 L188 28 M164 18 L169 23 M184 38 L179 33 M184 18 L179 23 M164 38 L169 33"/><circle cx="92" cy="118" r="50"/><path d="M92.0 77.0 L92.0 70.0 M96.6 74.2 L97.0 70.3 M101.1 75.0 L102.0 71.0 M105.6 76.2 L106.8 72.3 M109.9 77.8 L111.5 74.1 M112.5 82.5 L116.0 76.4 M117.9 82.4 L120.2 79.2 M121.4 85.3 L124.1 82.3 M124.7 88.6 L127.7 85.9 M127.6 92.1 L130.8 89.8 M127.5 97.5 L133.6 94.0 M132.2 100.1 L135.9 98.5 M133.8 104.4 L137.7 103.2 M135.0 108.9 L139.0 108.0 M135.8 113.4 L139.7 113.0 M133.0 118.0 L140.0 118.0 M135.8 122.6 L139.7 123.0 M135.0 127.1 L139.0 128.0 M133.8 131.6 L137.7 132.8 M132.2 135.9 L135.9 137.5 M127.5 138.5 L133.6 142.0 M127.6 143.9 L130.8 146.2 M124.7 147.4 L127.7 150.1 M121.4 150.7 L124.1 153.7 M117.9 153.6 L120.2 156.8 M112.5 153.5 L116.0 159.6 M109.9 158.2 L111.5 161.9 M105.6 159.8 L106.8 163.7 M101.1 161.0 L102.0 165.0 M96.6 161.8 L97.0 165.7 M92.0 159.0 L92.0 166.0 M87.4 161.8 L87.0 165.7 M82.9 161.0 L82.0 165.0 M78.4 159.8 L77.2 163.7 M74.1 158.2 L72.5 161.9 M71.5 153.5 L68.0 159.6 M66.1 153.6 L63.8 156.8 M62.6 150.7 L59.9 153.7 M59.3 147.4 L56.3 150.1 M56.4 143.9 L53.2 146.2 M56.5 138.5 L50.4 142.0 M51.8 135.9 L48.1 137.5 M50.2 131.6 L46.3 132.8 M49.0 127.1 L45.0 128.0 M48.2 122.6 L44.3 123.0 M51.0 118.0 L44.0 118.0 M48.2 113.4 L44.3 113.0 M49.0 108.9 L45.0 108.0 M50.2 104.4 L46.3 103.2 M51.8 100.1 L48.1 98.5 M56.5 97.5 L50.4 94.0 M56.4 92.1 L53.2 89.8 M59.3 88.6 L56.3 85.9 M62.6 85.3 L59.9 82.3 M66.1 82.4 L63.8 79.2 M71.5 82.5 L68.0 76.4 M74.1 77.8 L72.5 74.1 M78.4 76.2 L77.2 72.3 M82.9 75.0 L82.0 71.0 M87.4 74.2 L87.0 70.3"/><path d="M92 118 L70.7 103.1 M92 118 L126.6 98.0"/><circle cx="92" cy="118" r="3" fill="#FFFFFF"/><path d="M34 112 L28 112 L28 124 L34 124 M28 115 L25 115 L25 121 L28 121"/><text x="92" y="97" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="9" letter-spacing="2.2" fill="#FFFFFF" stroke="none">BORING</text></svg></div><div style="position:absolute; left:0; top:0"><svg width="40" height="40" viewBox="0 0 200 200" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; "><circle cx="92" cy="118" r="58"/><path d="M141 55 L155 69 L141 83 L127 69 Z"/><path d="M148 62 C160 50 156 36 170 30"/><path d="M174 14 L174 21 M174 35 L174 42 M160 28 L167 28 M181 28 L188 28 M164 18 L169 23 M184 38 L179 33 M184 18 L179 23 M164 38 L169 33"/><circle cx="92" cy="118" r="50"/><path d="M92.0 77.0 L92.0 70.0 M96.6 74.2 L97.0 70.3 M101.1 75.0 L102.0 71.0 M105.6 76.2 L106.8 72.3 M109.9 77.8 L111.5 74.1 M112.5 82.5 L116.0 76.4 M117.9 82.4 L120.2 79.2 M121.4 85.3 L124.1 82.3 M124.7 88.6 L127.7 85.9 M127.6 92.1 L130.8 89.8 M127.5 97.5 L133.6 94.0 M132.2 100.1 L135.9 98.5 M133.8 104.4 L137.7 103.2 M135.0 108.9 L139.0 108.0 M135.8 113.4 L139.7 113.0 M133.0 118.0 L140.0 118.0 M135.8 122.6 L139.7 123.0 M135.0 127.1 L139.0 128.0 M133.8 131.6 L137.7 132.8 M132.2 135.9 L135.9 137.5 M127.5 138.5 L133.6 142.0 M127.6 143.9 L130.8 146.2 M124.7 147.4 L127.7 150.1 M121.4 150.7 L124.1 153.7 M117.9 153.6 L120.2 156.8 M112.5 153.5 L116.0 159.6 M109.9 158.2 L111.5 161.9 M105.6 159.8 L106.8 163.7 M101.1 161.0 L102.0 165.0 M96.6 161.8 L97.0 165.7 M92.0 159.0 L92.0 166.0 M87.4 161.8 L87.0 165.7 M82.9 161.0 L82.0 165.0 M78.4 159.8 L77.2 163.7 M74.1 158.2 L72.5 161.9 M71.5 153.5 L68.0 159.6 M66.1 153.6 L63.8 156.8 M62.6 150.7 L59.9 153.7 M59.3 147.4 L56.3 150.1 M56.4 143.9 L53.2 146.2 M56.5 138.5 L50.4 142.0 M51.8 135.9 L48.1 137.5 M50.2 131.6 L46.3 132.8 M49.0 127.1 L45.0 128.0 M48.2 122.6 L44.3 123.0 M51.0 118.0 L44.0 118.0 M48.2 113.4 L44.3 113.0 M49.0 108.9 L45.0 108.0 M50.2 104.4 L46.3 103.2 M51.8 100.1 L48.1 98.5 M56.5 97.5 L50.4 94.0 M56.4 92.1 L53.2 89.8 M59.3 88.6 L56.3 85.9 M62.6 85.3 L59.9 82.3 M66.1 82.4 L63.8 79.2 M71.5 82.5 L68.0 76.4 M74.1 77.8 L72.5 74.1 M78.4 76.2 L77.2 72.3 M82.9 75.0 L82.0 71.0 M87.4 74.2 L87.0 70.3"/><path d="M92 118 L70.7 103.1 M92 118 L126.6 98.0"/><circle cx="92" cy="118" r="3" fill="#FFFFFF"/><path d="M34 112 L28 112 L28 124 L34 124 M28 115 L25 115 L25 121 L28 121"/><text x="92" y="97" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="9" letter-spacing="2.2" fill="#FFFFFF" stroke="none">BORING</text></svg></div></div></span>
+    <span class="head"><span class="gname">Déminage</span><span class="chips"><span class="chip">4 to 8 players</span><span class="chip">cards 1 to 48</span><span class="chip">≈ 15 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead"><em>Bomb Disposal.</em> Two secret teams: the Policiers (Police) must cut all the defusing wires, the Saboteurs want to blow up the bomb or run down the clock.</p>
+    
+    <p><strong>Roles</strong>: deal a hidden role to each player. Nobody shows theirs.</p>
+<table>
+<thead>
+<tr>
+<th>Players</th>
+<th>Police</th>
+<th>Saboteurs</th>
+<th>Spare role (set aside unseen)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>5</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>5</td>
+<td>3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The wires</strong>: take as many Fils coupés (Defusing wires) as there are players, the Bombe (Bomb) and the 3 special wires (Détecteur, Minuteur, Faux contact), then add Fils intacts (Safe wires) to make 5 cards per player. Put the others away.</p>
+<table>
+<thead>
+<tr>
+<th>Special wire</th>
+<th>When it is cut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Détecteur (Detector)</td>
+<td>The player who cut it secretly looks at the role of the player whose wire they cut.</td>
+</tr>
+<tr>
+<td>Minuteur (Timer)</td>
+<td>The game lasts one more round: the Saboteurs only win on time after the 5th round.</td>
+</tr>
+<tr>
+<td>Faux contact (Loose connection)</td>
+<td>The player who cut it immediately cuts one more wire, from the player of their choice.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A round</strong></p>
+<ol>
+<li>Shuffle the wires and deal the same number to each player (5 in the first round).</li>
+<li>Everyone secretly looks at their wires, shuffles them and lays them face down in front of them.</li>
+<li>Everyone announces how many Fils coupés they have and whether they have the Bombe. Lying is allowed.</li>
+<li>A player drawn at random takes the pliers: they turn over a wire in front of another player. That player takes the pliers and cuts a wire at someone else's in turn.</li>
+<li>The round ends after as many cuts as there are players.</li>
+<li>Gather the wires that are still hidden, shuffle them and deal one fewer to each player. The pliers stay with the last player whose wire was cut.</li>
+</ol>
+<p><strong>Who wins?</strong></p>
+<ul>
+<li>The <strong>Police</strong>, as soon as all Fils coupés have been turned over.</li>
+<li>The <strong>Saboteurs</strong>, as soon as the Bombe is turned over, or if not all Fils coupés have been found by the end of the 4th round.</li>
+</ul>
+<p>At the end of the game, everyone reveals their role.</p>
+  </div>
+</details>
+<details class="drawer" id="tueur-en-serie" name="jeux" style="--game:#0B0B12">
+  <summary>
+    <span class="num">08</span>
+    <span class="medal"><svg width="40" height="40" viewBox="0 0 200 200" fill="none" stroke="#FFE8F6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block; filter: drop-shadow(0 0 2px #FF3EA5) drop-shadow(0 0 6px #FF3EA5)"><g color="#FFE8F6"><path d="M100 12 Q146 16 162 74 Q172 118 158 150 L186 192 L14 192 L42 150 Q28 118 38 74 Q54 16 100 12 Z" fill="currentColor"/><path d="M100 46 Q140 48 144 98 Q142 148 100 160 Q58 148 56 98 Q60 48 100 46 Z" fill="#0B0B12" stroke="#0B0B12"/><g transform="translate(81 89) scale(1.0) translate(-81 -89)"><path d="M68 94 Q81 80 94 94 Q81 88 68 94 Z" fill="currentColor"/></g><g transform="translate(200 0) scale(-1 1)"><g transform="translate(81 89) scale(1.0) translate(-81 -89)"><path d="M68 94 Q81 80 94 94 Q81 88 68 94 Z" fill="currentColor"/></g></g></g></svg></span>
+    <span class="head"><span class="gname">Tueur en série</span><span class="chips"><span class="chip">6 to 24 players</span><span class="chip">cards 1 to 46</span><span class="chip">30 to 60 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead"><em>Serial Killer.</em> At night, killers strike in secret; by day, the town debates and votes to eliminate a suspect.</p>
+    
+    <p><strong>Preparing</strong>: the Commissaire does not play a role; they run the game. They choose as many cards as there are players, shuffle them and deal one to each player, face down.</p>
+<table>
+<thead>
+<tr>
+<th>Players</th>
+<th>Tueurs (Killers)</th>
+<th>Recommended special roles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 to 8</td>
+<td>2</td>
+<td>Médium + 1 or 2 others</td>
+</tr>
+<tr>
+<td>9 to 12</td>
+<td>3</td>
+<td>3 to 5</td>
+</tr>
+<tr>
+<td>13 and more</td>
+<td>4</td>
+<td>As many as you like</td>
+</tr>
+</tbody>
+</table>
+<p>The remaining places are Citoyens (Citizens). Whoever receives <strong>Rôle au choix</strong> (Role of your choice) secretly tells the Commissaire which undealt role they take.</p>
+<p><strong>Night</strong>: "The town falls asleep" — everyone closes their eyes. The Commissaire wakes the roles one by one, in this order:</p>
+<ol>
+<li><em>First night only</em>: the Entremetteur (Matchmaker) points out the two Amoureux (Lovers) — the Commissaire taps their shoulders and they look at each other; the Témoin (Witness) learns one player who is not a killer; the Agent double (Double agent) learns one killer; the Complice (Accomplice) wakes up with the Tueurs to learn who they are.</li>
+<li>The Barman gets a player drunk: their power does not work tonight.</li>
+<li>The Garde du corps (Bodyguard) protects a player (not themselves).</li>
+<li>The Fugitif (Fugitive) hides at a player's place.</li>
+<li>The Tueurs wake up and choose a victim together.</li>
+<li>The Psychopathe (Psychopath), every other night, chooses their own victim.</li>
+<li>The Médium (Medium) discovers a player's role.</li>
+<li>The Détective points at 2 players; the Commissaire tells them whether they are in the same camp.</li>
+<li>The Hacker points at a player; the Commissaire tells them whether that player used a power tonight.</li>
+<li>The Délateur (Informer) points at a player who will not vote the next day.</li>
+<li>The Médecin légiste (Coroner) learns who is targeted; once per game they can save that player, and once they can kill someone.</li>
+<li>The Maître-chien (Dog handler) can, once per game, have a player sniffed: if it is a killer, the dog will bark when the town wakes up.</li>
+</ol>
+<p><strong>Roles that don't wake up</strong>: the <strong>Sosie</strong> (Lookalike) is a Citizen but looks like a Killer when investigated. The <strong>Complice</strong> is on the Killers' side, does not kill and looks like a Citizen. The <strong>Fugitif</strong> survives if targeted, but dies with their host if the host is targeted. The <strong>Héritier</strong> (Heir), at the first death of the game, secretly takes that player's role.</p>
+<p><strong>Day</strong>: "The town wakes up". The Commissaire announces the victims, who reveal their card and no longer speak. Then everyone debates and votes by show of hands. The player with the most votes is eliminated and reveals their card; in case of a tie, nobody leaves.</p>
+<p><strong>During the day</strong>: the Maire (Mayor) counts double; the Imposteur (Impostor) may, once, vote in someone else's place; the Martyr may, once, take the eliminated player's place; the Avocat (Lawyer) may, once, cancel the voted elimination; the Journaliste (Journalist) may, once, have a player's camp revealed to everyone. If the Innocent is eliminated, there is no vote the next day. If the Vétéran (Veteran) is eliminated, they point at a player whose camp is revealed. The Justicier (Vigilante), when they die, eliminates a player of their choice. If one Amoureux dies, the other dies too.</p>
+<p><strong>Who wins?</strong></p>
+<ul>
+<li>The <strong>Citoyens</strong>, when all Tueurs and the Psychopathe are eliminated.</li>
+<li>The <strong>Tueurs</strong> (and the Complice), when they are at least as many as the other living players.</li>
+<li>The <strong>Psychopathe</strong>, if they are the last one alive.</li>
+<li>The <strong>Gourou</strong> (Guru), if still alive at the end, whichever side wins.</li>
+<li><strong>Amoureux</strong> from different camps, if they are the last two alive.</li>
+</ul>
+  </div>
+</details>
+<details class="drawer" id="dernier-debout" name="jeux" style="--game:#f6e7c8">
+  <summary>
+    <span class="num">09</span>
+    <span class="medal"><svg class="nl-dernier-debout" viewBox="0 0 100 100" width="40" height="40" style="display:block;overflow:visible"><style>.nl-dernier-debout *{fill:none;stroke:#3a1d12;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-dernier-debout .f{fill:#e0782a}.nl-dernier-debout .n{stroke:none}.nl-dernier-debout .bg{fill:#f6e7c8}.nl-dernier-debout .w{stroke:#f6e7c8}.nl-dernier-debout [data-front]{stroke:#f6e7c8;stroke-width:3;paint-order:stroke}.nl-dernier-debout .t{fill:#3a1d12;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><circle cx="74" cy="26" r="11"/><path d="M8 88 H92"/><path class="f n" d="M43 88 V30 Q43 18 50 18 Q57 18 57 30 V88 Z M43 58 H33 Q26 58 26 51 V38 Q26 32 31 32 Q36 32 36 38 V49 H43 Z M57 64 H67 Q74 64 74 57 V46 Q74 40 69 40 Q64 40 64 46 V55 H57 Z"/><path d="M14 80 Q20 76 26 80 M78 82 Q84 78 90 82" style="stroke-width:3"/></svg></span>
+    <span class="head"><span class="gname">Dernier debout</span><span class="chips"><span class="chip">2 to 6 players</span><span class="chip">cards 118 to 150</span><span class="chip">≈ 20 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead"><em>Last One Standing.</em> A Wild West saloon, a single card in hand: eliminate the other players, or hold the strongest character until the end of the round.</p>
+    
+    <p>The deck: 21 characters numbered from 0 to 9 (the number is in the corner) and 12 "Wanted" Prime (Bounty) cards, used as points.</p>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>When you play it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0 · Indic</strong> (Informer) ×2</td>
+<td>Nothing right away. At the end of the round, if you are the only player still in who played an Indic, you win 1 Prime.</td>
+</tr>
+<tr>
+<td><strong>1 · Shérif</strong> (Sheriff) ×6</td>
+<td>Choose a player and name a character (not the Shérif): if they have it in hand, they are out.</td>
+</tr>
+<tr>
+<td><strong>2 · Joueur de poker</strong> (Poker player) ×2</td>
+<td>Secretly look at a player's card.</td>
+</tr>
+<tr>
+<td><strong>3 · Duelliste</strong> (Duellist) ×2</td>
+<td>You and another player secretly compare your cards: the lower value is out. Tie: nothing happens.</td>
+</tr>
+<tr>
+<td><strong>4 · Médecin</strong> (Doctor) ×2</td>
+<td>Until your next turn, nobody can target you.</td>
+</tr>
+<tr>
+<td><strong>5 · Bandit</strong> ×2</td>
+<td>A player of your choice (you included) discards their card without applying its effect and draws a new one.</td>
+</tr>
+<tr>
+<td><strong>6 · Chercheur d'or</strong> (Gold digger) ×2</td>
+<td>Draw 2 cards, keep the best of the 3 and put the other 2 at the bottom of the draw pile.</td>
+</tr>
+<tr>
+<td><strong>7 · Marchand ambulant</strong> (Peddler) ×1</td>
+<td>Swap your card with another player's card.</td>
+</tr>
+<tr>
+<td><strong>8 · Chanteuse du saloon</strong> (Saloon singer) ×1</td>
+<td>Nothing. But if you hold it together with the Bandit or the Marchand ambulant, you must play the Chanteuse.</td>
+</tr>
+<tr>
+<td><strong>9 · Le Magot</strong> (The Loot) ×1</td>
+<td>If you play or discard it, for any reason, you are out.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Setup</strong>: shuffle the 21 characters and remove the top card face down, without looking at it. With 2 players, also remove 3 cards face up. Everyone draws 1 card.</p>
+<p><strong>On your turn</strong>: draw 1 card, then play one of your 2 cards face up in front of you and apply its effect. Played cards stay visible: everyone can count what has already come out. If all other players are protected by the Médecin, your card has no effect (the Bandit may then target yourself).</p>
+<p><strong>End of the round</strong>: when only one player is left, or when the draw pile is empty. In that case the players still in reveal their card: the highest value wins. The winner takes 1 Prime, then starts the next round.</p>
+<p><strong>End of the game</strong>: the first to collect enough Primes wins: 6 with 2 players, 5 with 3 players, 4 with 4 players, 3 with 5 or 6 players. If you run out of Primes, write the point down on paper.</p>
+  </div>
+</details>
+<details class="drawer" id="bluff" name="jeux" style="--game:#f3e9d7">
+  <summary>
+    <span class="num">10</span>
+    <span class="medal"><svg class="nl-bluff" viewBox="0 0 100 100" width="40" height="40" style="display:block;overflow:visible"><style>.nl-bluff *{fill:none;stroke:#151515;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-bluff .f{fill:#d9a21b}.nl-bluff .n{stroke:none}.nl-bluff .bg{fill:#f3e9d7}.nl-bluff .w{stroke:#f3e9d7}.nl-bluff [data-front]{stroke:#f3e9d7;stroke-width:3;paint-order:stroke}.nl-bluff .t{fill:#151515;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><circle cx="50" cy="58" r="26"/><path class="f" d="M14 40 Q50 2 86 40 Q50 30 14 40 Z"/><circle cx="50" cy="24" r="4" class="bg n"/><path d="M26 48 L76 66" style="stroke-width:3"/><circle cx="40" cy="56" r="7" class="f"/><path d="M56 56 Q62 51 68 56"/><path d="M40 70 Q52 78 64 68"/></svg></span>
+    <span class="head"><span class="gname">Bluff</span><span class="chips"><span class="chip">2 to 6 players</span><span class="chip">cards 109 to 150</span><span class="chip">≈ 15 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">Pirates, two hidden roles and lots of lies: everyone claims whichever role suits them. The last player with a hidden role wins.</p>
+    
+    <p>The deck: 15 roles (3 of each) and 27 Doublons (doubloons), coins worth 1 (15 cards) and 3 (12 cards).</p>
+<p><strong>Setup</strong>: shuffle the 15 roles and deal 2 face down to each player; everyone secretly looks at their own. The remaining roles form the role pile. Everyone gets 2 doubloons; the rest is the bank, which gives change.</p>
+<p><strong>On your turn</strong>, take a single action. Revenu, Aide and Abordage are open to everyone; the others require the role shown in brackets.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Revenu</strong> (Income)</td>
+<td>Take 1 doubloon.</td>
+</tr>
+<tr>
+<td><strong>Aide</strong> (Aid)</td>
+<td>Take 2 doubloons. Blocked by: Gouverneur.</td>
+</tr>
+<tr>
+<td><strong>Abordage</strong> (Boarding)</td>
+<td>Pay 7 doubloons: a player loses a role. Mandatory if you have 10 doubloons or more.</td>
+</tr>
+<tr>
+<td><strong>Impôt</strong> (Tax, Gouverneur / Governor)</td>
+<td>Take 3 doubloons.</td>
+</tr>
+<tr>
+<td><strong>Attaque</strong> (Attack, Flibustier / Buccaneer)</td>
+<td>Pay 3 doubloons: a player loses a role. Blocked by: Vigie.</td>
+</tr>
+<tr>
+<td><strong>Vol</strong> (Steal, Corsaire / Privateer)</td>
+<td>Take 2 doubloons from a player. Blocked by: Corsaire, Cartographe.</td>
+</tr>
+<tr>
+<td><strong>Échange</strong> (Exchange, Cartographe / Cartographer)</td>
+<td>Draw 2 roles, choose which ones to keep among them and your hidden roles (as many as before), put the others back in the pile.</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Vigie</strong> (Lookout) has no action of its own: it blocks the Flibustier's attack.</p>
+<p><strong>Bluffing</strong>: to take a role's action, or to block, you just say you have the role. Nobody checks… unless someone says <strong>"Liar!"</strong>.</p>
+<ul>
+<li>If you really have the role, show it: the accuser loses a role. Put the role you showed back into the pile, shuffle and take a new one.</li>
+<li>If you don't have it, you lose a role and your action (or block) is cancelled.</li>
+</ul>
+<p><strong>Losing a role</strong>: turn one of your roles face up; it no longer counts. When both your roles are face up, you are out. The last player with a hidden role wins.</p>
+  </div>
+</details>
+<details class="drawer" id="duel" name="jeux" style="--game:#a3262a">
+  <summary>
+    <span class="num">11</span>
+    <span class="medal"><svg class="nl-duel" viewBox="0 0 100 100" width="40" height="40" style="display:block;overflow:visible"><style>.nl-duel *{fill:none;stroke:#f6ecd9;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-duel .f{fill:#f6ecd9}.nl-duel .n{stroke:none}.nl-duel .bg{fill:#a3262a}.nl-duel .w{stroke:#a3262a}.nl-duel [data-front]{stroke:#a3262a;stroke-width:3;paint-order:stroke}.nl-duel .t{fill:#f6ecd9;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><path class="f" d="M8 12 H92 V24 Q84 31 75 24 Q67 31 58 24 Q50 31 42 24 Q33 31 25 24 Q16 31 8 24 Z"/><path class="f" d="M8 24 H26 C24 44 30 62 20 76 L24 88 H8 Z"/><path class="f" d="M92 24 H74 C76 44 70 62 80 76 L76 88 H92 Z"/><path d="M8 88 H92"/><polygon class="f n" points="50,44 54,55 66,55 56,62 60,74 50,67 40,74 44,62 34,55 46,55"/></svg></span>
+    <span class="head"><span class="gname">Duel</span><span class="chips"><span class="chip">2 players</span><span class="chip">cards 115 to 150</span><span class="chip">≈ 20 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">Two impresarios compete for the 7 artists of a cabaret: offer them the right gifts to win them over to your side.</p>
+    
+    <p>The deck: 7 Artists, 21 Objects and 8 Actions (4 per player). Each artist has a charm value, and as many objects as that value.</p>
+<table>
+<thead>
+<tr>
+<th>Artist</th>
+<th>Charm and number of objects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Musicien (Musician), Peintre (Painter), Poète (Poet)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Danseuse (Dancer), Acteur (Actor)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Cantatrice (Opera singer)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Magicien (Magician)</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Setup</strong>: line up the 7 artists in the middle of the table, between the two players. Each player takes their 4 actions (Secret, Défausse, Don, Compétition) face up in front of them. Shuffle the 21 objects, remove one face down without looking at it, then deal 6 objects to each player. The rest is the draw pile.</p>
+<p><strong>On your turn</strong>: draw 1 object, then use one of your actions still available and turn it over. Each action can only be used once per round.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Secret</td>
+<td>Slide 1 object face down under your Secret card. It will count for you at the end of the round.</td>
+</tr>
+<tr>
+<td>Défausse (Discard)</td>
+<td>Set 2 objects aside face down: they count for nobody.</td>
+</tr>
+<tr>
+<td>Don (Gift)</td>
+<td>Show 3 objects: your opponent takes 1 for themselves, you keep the other 2.</td>
+</tr>
+<tr>
+<td>Compétition (Competition)</td>
+<td>Show 4 objects in two pairs: your opponent picks one pair for themselves, the other is yours.</td>
+</tr>
+</tbody>
+</table>
+<p>Objects you win are placed face up on your side, in front of the artist they represent.</p>
+<p><strong>End of the round</strong>: when both players have used their 4 actions. Each reveals their Secret object. For each artist, the player with more objects wins the artist over to their side. In case of a tie, the artist doesn't move.</p>
+<p><strong>Victory</strong>: the first player with <strong>11 charm points</strong> on their side wins; otherwise, the one with <strong>4 artists</strong>. Nobody yet? New round: artists stay where they are, all objects are gathered up and the other player starts.</p>
+  </div>
+</details>
+<details class="drawer" id="surenchere" name="jeux" style="--game:#ffd23f">
+  <summary>
+    <span class="num">12</span>
+    <span class="medal"><svg class="nl-surenchere" viewBox="0 0 100 100" width="40" height="40" style="display:block;overflow:visible"><style>.nl-surenchere *{fill:none;stroke:#141414;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-surenchere .f{fill:#e8412c}.nl-surenchere .n{stroke:none}.nl-surenchere .bg{fill:#ffd23f}.nl-surenchere .w{stroke:#ffd23f}.nl-surenchere [data-front]{stroke:#ffd23f;stroke-width:3;paint-order:stroke}.nl-surenchere .t{fill:#141414;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><path class="f n" d="M22 76 V84 Q50 96 78 84 V76 Z"/><ellipse cx="50" cy="76" rx="28" ry="8" class="bg"/><ellipse cx="50" cy="76" rx="15" ry="4" style="stroke-width:2.5"/><g transform="rotate(-24 44 46)"><path d="M47 46 L90 46" style="stroke-width:8"/><rect x="33" y="26" width="22" height="40" rx="5" class="f"/><path d="M33 34 H55 M33 58 H55" class="w" style="stroke-width:3"/></g><path d="M14 66 L22 70 M18 56 L25 62 M78 62 L86 58 M74 54 L80 48" style="stroke-width:3.5"/></svg></span>
+    <span class="head"><span class="gname">Surenchère</span><span class="chips"><span class="chip">2 to 6 players</span><span class="chip">cards 97 to 150</span><span class="chip">≈ 20 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead"><em>Outbid.</em> Six lots up for auction: play stronger and stronger combinations to get rid of your cards first.</p>
+    
+    <p>The deck: numbers 1 to 9 in 6 colours, each with its lot: Couronne (Crown, red), Vase (orange), Lingot (Gold bar, yellow), Collier (Necklace, green), Diamant (Diamond, blue) and Tableau (Painting, purple).</p>
+<p><strong>Setup</strong>: deal 9 cards to each player. The remaining cards are not used during the round.</p>
+<p><strong>What you can play</strong>: a single card, or several cards of <strong>the same colour</strong>, or several cards of <strong>the same number</strong>. To find the value of a play, arrange its numbers from highest to lowest and read the result as one number: 3, 7 and 5 make <strong>753</strong>.</p>
+<p><strong>On your turn</strong>, play or pass:</p>
+<ul>
+<li><strong>The first player</strong> of the round plays whatever they like.</li>
+<li><strong>After that</strong>, to cover the cards in the middle, play <strong>the same number of cards, or one more</strong>, with a <strong>higher value</strong>. Then take back into your hand one of the cards you just covered; the others go to the discard pile.</li>
+<li><strong>Pass</strong>: you play nothing. If everyone passes after a play, the last player who played clears the middle and plays whatever they like.</li>
+</ul>
+<p><strong>End of the round</strong>: as soon as a player plays their last card. They take nothing back. Every other player scores 1 point per card left in their hand.</p>
+<p><strong>End of the game</strong>: as soon as a player reaches 15 points or more. The lowest total wins.</p>
+  </div>
+</details>
+<details class="drawer" id="campagne" name="jeux" style="--game:#3f7f8e">
+  <summary>
+    <span class="num">13</span>
+    <span class="medal"><svg class="nl-campagne" viewBox="0 0 100 100" width="40" height="40" style="display:block;overflow:visible"><style>.nl-campagne *{fill:none;stroke:#fffaf0;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-campagne .f{fill:#fffaf0}.nl-campagne .n{stroke:none}.nl-campagne .bg{fill:#3f7f8e}.nl-campagne .w{stroke:#3f7f8e}.nl-campagne [data-front]{stroke:#3f7f8e;stroke-width:3;paint-order:stroke}.nl-campagne .t{fill:#fffaf0;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><path class="f n" d="M36 58 L28 92 L38 86 L44 94 L50 62 Z M64 58 L72 92 L62 86 L56 94 L50 62 Z"/><circle cx="50" cy="40" r="28" class="bg"/><circle cx="50" cy="40" r="20" style="stroke-dasharray:3 5"/><polygon class="f n" points="50,26 54,36 65,36 56,43 59,54 50,47 41,54 44,43 35,36 46,36"/></svg></span>
+    <span class="head"><span class="gname">Campagne</span><span class="chips"><span class="chip">2 to 6 players</span><span class="chip">cards 79 to 150</span><span class="chip">≈ 20 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead"><em>Campaign.</em> Each player is a candidate: gather 4 supports of different colours before the others, while your opponents send you scandals.</p>
+    
+    <p>Four colours: <strong>Presse</strong> (Press, blue), <strong>Syndicats</strong> (Unions, orange), <strong>Entreprises</strong> (Businesses, purple) and <strong>Électeurs</strong> (Voters, green).</p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Soutien</strong> (Support) ×5 per colour</td>
+<td>Placed in front of you. Never two supports of the same colour.</td>
+</tr>
+<tr>
+<td><strong>Opinion publique</strong> (Public opinion) ×1</td>
+<td>A support of any colour.</td>
+</tr>
+<tr>
+<td><strong>Scandale</strong> (Scandal) ×4 per colour</td>
+<td>Placed on an opponent's support of the same colour.</td>
+</tr>
+<tr>
+<td><strong>Fake news</strong> ×1</td>
+<td>A scandal of any colour.</td>
+</tr>
+<tr>
+<td><strong>Démenti</strong> (Denial) ×4 per colour</td>
+<td>Placed on one of your supports of the same colour.</td>
+</tr>
+<tr>
+<td><strong>Porte-parole</strong> (Spokesperson) ×4</td>
+<td>A denial of any colour.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Setup</strong>: deal 3 cards to each player. The rest is the draw pile.</p>
+<p><strong>On your turn</strong>: play 1 card, or discard 1 to 3 cards. Then draw back up to 3 cards in hand.</p>
+<p><strong>Scandals and denials</strong></p>
+<ul>
+<li>A support with <strong>one scandal</strong> is weakened: it doesn't count towards winning. A <strong>second scandal</strong> destroys it: the support and its scandals go to the discard pile.</li>
+<li>A <strong>denial</strong> played on a weakened support removes the scandal (both cards go to the discard pile). Played on a healthy support, it protects it: the next scandal only cancels that denial.</li>
+<li><strong>Two denials</strong> on the same support: it is <strong>immune</strong>. Cross the cards; nothing can touch it or move it any more.</li>
+</ul>
+<p><strong>Action cards</strong>: play them, then discard them.</p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Remaniement</strong> (Reshuffle) ×2</td>
+<td>Swap a support (with whatever is on it) between you and an opponent, or between two opponents. No immune supports, and never two supports of the same colour for one player.</td>
+</tr>
+<tr>
+<td><strong>Débauchage</strong> (Poaching) ×3</td>
+<td>Take a non-immune support from an opponent, with whatever is on it, if you don't already have that colour.</td>
+</tr>
+<tr>
+<td><strong>Éclaboussure</strong> (Splash) ×3</td>
+<td>Move your scandals onto healthy supports of the same colour belonging to your opponents, as many as possible.</td>
+</tr>
+<tr>
+<td><strong>Dissolution</strong> ×1</td>
+<td>Everyone, you included, discards their hand and draws 3 new cards.</td>
+</tr>
+<tr>
+<td><strong>Alternance</strong> (Changeover) ×1</td>
+<td>Swap everything you have laid out in front of you with an opponent's.</td>
+</tr>
+<tr>
+<td><strong>Grève</strong> (Strike) ×1</td>
+<td>The targeted player misses their next turn.</td>
+</tr>
+<tr>
+<td><strong>Fuite de documents</strong> (Leak) ×1</td>
+<td>Swap your hand with an opponent's hand.</td>
+</tr>
+<tr>
+<td><strong>Crise</strong> (Crisis) ×1</td>
+<td>Each opponent discards one of their non-immune supports, of their choice (to be tested).</td>
+</tr>
+<tr>
+<td><strong>Promesse électorale</strong> (Campaign promise) ×1</td>
+<td>A fake denial: place it on one of your supports. It is protected until your next turn, then the Promesse goes to the discard pile.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Victory</strong>: the first player with 4 supports of different colours in front of them, with no scandal on them, wins immediately.</p>
+  </div>
+</details>
+<details class="drawer" id="silence" name="jeux" style="--game:#2e3a35">
+  <summary>
+    <span class="num">14</span>
+    <span class="medal"><svg class="nl-silence" viewBox="0 0 100 100" width="40" height="40" style="display:block;overflow:visible"><style>.nl-silence *{fill:none;stroke:#f3f0e6;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-silence .f{fill:#f3f0e6}.nl-silence .n{stroke:none}.nl-silence .bg{fill:#2e3a35}.nl-silence .w{stroke:#2e3a35}.nl-silence [data-front]{stroke:#2e3a35;stroke-width:3;paint-order:stroke}.nl-silence .t{fill:#f3f0e6;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><path class="f" d="M14 38 H30 L52 20 V80 L30 62 H14 Z"/><path d="M64 38 L86 62 M86 38 L64 62" style="stroke-width:6"/></svg></span>
+    <span class="head"><span class="gname">Silence</span><span class="chips"><span class="chip">2 to 4 players</span><span class="chip">cards 49 to 150</span><span class="chip">≈ 20 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">A cooperative game played without talking: together, play your cards in ascending order, sensing the right moment.</p>
+    
+    <p>The deck: numbers 1 to 100 and 2 Étoiles (Stars). Keep track of lives and level on paper.</p>
+<p><strong>Setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>Players</th>
+<th>Levels to complete</th>
+<th>Starting lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>12</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>10</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>8</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>Start with 1 Étoile; the other one waits on the side.</p>
+<p><strong>A level</strong>: at level N, shuffle the 100 numbers and give N cards to each player. When everyone is ready, play begins.</p>
+<ul>
+<li><strong>Without talking or signalling</strong>, everyone plays their cards one at a time, face up, onto a pile in the middle. There are no turns: you play when you feel the moment is right.</li>
+<li>The pile must go up in ascending order.</li>
+<li><strong>Mistake</strong>: if someone was holding a card lower than the one just played, stop. You lose 1 life, and all cards lower than the one played are discarded. Then carry on.</li>
+<li><strong>Étoile</strong>: a player raises a hand to suggest using it. If everyone raises a hand, each player discards their lowest card face up. The Étoile is then put away.</li>
+</ul>
+<p><strong>Rewards</strong>: completing levels 3, 6 and 9 gives you 1 extra life (5 lives maximum). Completing level 5 gives you the 2nd Étoile.</p>
+<p><strong>End</strong>: you all win together by completing the last level. You all lose together if you run out of lives.</p>
+  </div>
+</details>
+<details class="drawer" id="bouchon" name="jeux" style="--game:#1f4f8f">
+  <summary>
+    <span class="num">15</span>
+    <span class="medal"><svg class="nl-bouchon" viewBox="0 0 100 100" width="40" height="40" style="display:block;overflow:visible"><style>.nl-bouchon *{fill:none;stroke:#eaf3ff;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}.nl-bouchon .f{fill:#eaf3ff}.nl-bouchon .n{stroke:none}.nl-bouchon .bg{fill:#1f4f8f}.nl-bouchon .w{stroke:#1f4f8f}.nl-bouchon [data-front]{stroke:#1f4f8f;stroke-width:3;paint-order:stroke}.nl-bouchon .t{fill:#eaf3ff;stroke:none;font-family:"Archivo Black",sans-serif;text-anchor:middle}</style><path d="M18 94 L42 14 M82 94 L58 14"/><path d="M50 92 V14" style="stroke-dasharray:6 7;stroke-width:3"/><g transform="translate(37.5 10) scale(.25)"><path class="f" d="M18 46 L28 26 H72 L82 46 Q90 48 90 56 V74 H76 V84 H62 V74 H38 V84 H24 V74 H10 V56 Q10 48 18 46 Z"/><path d="M30 44 L36 32 H64 L70 44 Z" class="bg n"/><circle cx="24" cy="58" r="6" class="bg n"/><circle cx="76" cy="58" r="6" class="bg n"/></g><g transform="translate(32 28) scale(.36)"><path class="f" d="M18 46 L28 26 H72 L82 46 Q90 48 90 56 V74 H76 V84 H62 V74 H38 V84 H24 V74 H10 V56 Q10 48 18 46 Z"/><path d="M30 44 L36 32 H64 L70 44 Z" class="bg n"/><circle cx="24" cy="58" r="6" class="bg n"/><circle cx="76" cy="58" r="6" class="bg n"/></g><g transform="translate(25 52) scale(.5)"><path class="f" d="M18 46 L28 26 H72 L82 46 Q90 48 90 56 V74 H76 V84 H62 V74 H38 V84 H24 V74 H10 V56 Q10 48 18 46 Z"/><path d="M30 44 L36 32 H64 L70 44 Z" class="bg n"/><circle cx="24" cy="58" r="6" class="bg n"/><circle cx="76" cy="58" r="6" class="bg n"/></g></svg></span>
+    <span class="head"><span class="gname">Bouchon</span><span class="chips"><span class="chip">2 to 10 players</span><span class="chip">cards 47 to 150</span><span class="chip">≈ 30 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead"><em>Traffic Jam.</em> Everyone is stuck in traffic: every card you pick up means minutes of delay. Arrive as little late as possible.</p>
+    
+    <p>The deck: numbers 1 to 104. Each shows a stopwatch with its minutes of delay:</p>
+<table>
+<thead>
+<tr>
+<th>Minutes of delay</th>
+<th>Cards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+5</td>
+<td>Multiples of 13 (13, 26, 39…)</td>
+</tr>
+<tr>
+<td>+3</td>
+<td>Multiples of 7 (7, 14, 21…)</td>
+</tr>
+<tr>
+<td>+2</td>
+<td>Multiples of 4 (4, 8, 12…)</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>All the others</td>
+</tr>
+</tbody>
+</table>
+<p>When a card fits several cases, use the highest delay (91 is worth +5).</p>
+<p><strong>Setup</strong>: deal 10 cards to each player. Place 4 cards face up one below the other in the middle: these start 4 lines of cars. The rest is not used during the round.</p>
+<p><strong>A turn</strong></p>
+<ol>
+<li>Everyone chooses a card from their hand and places it face down in front of them. Everyone reveals at the same time.</li>
+<li>Place the cards from lowest to highest. Each card goes at the end of the line that ends with the closest number below its own.</li>
+<li><strong>Traffic jam!</strong> If your card would be the 6th in its line, you pick up the 5 cards of that line, and your card starts a new line.</li>
+<li><strong>Too low</strong>: if your card is lower than the ends of all lines, choose a line, pick it up, and your card replaces it.</li>
+</ol>
+<p>Cards you pick up stay face down in front of you: they are your minutes of delay.</p>
+<p><strong>End of the round</strong>: after 10 turns, when hands are empty. Everyone adds up their minutes of delay, then deal again.</p>
+<p><strong>End of the game</strong>: as soon as a player goes over one hour of delay (60 minutes, to be confirmed in testing). The least late player wins.</p>
+  </div>
+</details>
+<details class="drawer" id="middle" name="jeux" style="--game:#111111">
+  <summary>
+    <span class="num">16</span>
+    <span class="medal"><svg viewBox="0 0 100 100" width="54" height="54" style="display:block"><circle cx="50" cy="50" r="40" fill="#111" stroke="none"/><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" style="stroke-width:3"/><text x="50" y="65" text-anchor="middle" font-family="Archivo Black, Arial Black" font-weight="900" font-size="44" fill="#fff" stroke="none">M</text></svg></span>
+    <span class="head"><span class="gname">Middle</span><span class="chips"><span class="chip">3 to 8 players</span><span class="chip">cards 1 to 150</span><span class="chip">≈ 15 min</span></span></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="content">
+    <p class="lead">The game of the happy medium, played with the numbers in the centre of the cards: neither too high nor too low.</p>
+    
+    <p>Only the number from 1 to 150 printed in the centre of each card, on the black circle, is used.</p>
+<p><strong>Setup</strong>: shuffle the 150 cards and deal 10 cards to each player. The rest is the draw pile.</p>
+<p><strong>A turn</strong></p>
+<ol>
+<li>Everyone chooses a card and places it face down at the same time, then all are revealed.</li>
+<li>With an even number of players, also turn over the top card of the draw pile, to get an odd number of cards.</li>
+<li>The <strong>middle</strong> card wins: neither the highest nor the lowest, but the one with as many cards above it as below it.</li>
+<li>The winner keeps all the cards of the turn: 1 point per card. If the middle card is the one from the draw pile, nobody wins: the cards stay in the middle and go to the winner of the next turn.</li>
+</ol>
+<p><strong>End of the game</strong>: after 10 turns. The player with the most points wins.</p>
+  </div>
+</details>
+  <footer><div class="rule"></div>© 2026 Boring · Tous droits réservés</footer>
+</main>
+<script>
+// ouvre le tiroir demandé dans l'adresse (#odds…) et garde l'adresse à jour
+(function () {
+  function openFromHash() {
+    var d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({block: 'start'}); }
+  }
+  document.querySelectorAll('details.drawer').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open && !window.__printing) {
+        document.querySelectorAll('details.drawer[open]').forEach(function (o) { if (o !== d) o.open = false; });
+        history.replaceState(null, '', '#' + d.id);
+        setTimeout(function () { var r = d.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.4) d.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 60);
+      }
+    });
+  });
+  openFromHash(); window.addEventListener('hashchange', openFromHash);
+})();
+
+function openAll() { window.__printing = true; document.querySelectorAll('details').forEach(function (d) { d.dataset.n = d.getAttribute('name') || ''; d.removeAttribute('name'); d.open = true; }); }
+window.addEventListener('beforeprint', openAll);
+window.addEventListener('afterprint', function () { window.__printing = false; document.querySelectorAll('details').forEach(function (d) { if (d.dataset.n) d.setAttribute('name', d.dataset.n); d.open = false; }); });
+// Lecteurs audio : chaque jeu affiche son lecteur seulement si son fichier audio/<jeu>.mp3 existe sur le site.
+document.querySelectorAll('.listen').forEach(function (b) {
+  fetch(b.dataset.src, { method: 'HEAD' }).then(function (r) { if (r.ok) b.classList.add('ok'); }).catch(function () {});
+});
+// Un seul audio à la fois
+document.addEventListener('play', function (e) {
+  document.querySelectorAll('.listen audio').forEach(function (a) { if (a !== e.target) a.pause(); });
+}, true);
+</script>
+</body>
+</html>
